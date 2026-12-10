@@ -1,0 +1,32 @@
+Metadata-Version: 2.4
+Name: haise-ai-hunter-pro
+Version: 0.1.0
+Summary: Risk-first Solana token discovery and paper trading service
+Requires-Python: >=3.12
+Requires-Dist: fastapi<1,>=0.115
+Requires-Dist: uvicorn[standard]<1,>=0.30
+Requires-Dist: pydantic-settings<3,>=2.6
+Requires-Dist: python-dotenv<2,>=1.0
+Requires-Dist: sqlalchemy[asyncio]<3,>=2.0
+Requires-Dist: aiosqlite<1,>=0.20
+Requires-Dist: asyncpg<1,>=0.30
+Requires-Dist: httpx<1,>=0.27
+Requires-Dist: websockets<16,>=13
+Requires-Dist: solders<1,>=0.21
+Requires-Dist: base58<3,>=2.1
+Provides-Extra: dev
+Requires-Dist: pytest<10,>=9.0.3; extra == "dev"
+Requires-Dist: pytest-asyncio<2,>=0.24; extra == "dev"
+Requires-Dist: ruff<1,>=0.8; extra == "dev"
+Requires-Dist: mypy<2,>=1.13; extra == "dev"
+Provides-Extra: cloud-ml
+Requires-Dist: catboost<2,>=1.2.6; extra == "cloud-ml"
+Requires-Dist: duckdb<2,>=1.1; extra == "cloud-ml"
+Requires-Dist: joblib<2,>=1.4; extra == "cloud-ml"
+Requires-Dist: lightgbm<5,>=4; extra == "cloud-ml"
+Requires-Dist: numpy<3,>=2.1; extra == "cloud-ml"
+Requires-Dist: polars<2,>=1.20; extra == "cloud-ml"
+Requires-Dist: psutil<8,>=6; extra == "cloud-ml"
+Requires-Dist: pyarrow<25,>=18; extra == "cloud-ml"
+Requires-Dist: scikit-learn<2,>=1.5; extra == "cloud-ml"
+Requires-Dist: xgboost<4,>=2; extra == "cloud-ml"

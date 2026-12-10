@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>HAISE AI HUNTER PRO — Research Terminal</title>
+  <style>
+    :root{color-scheme:dark;--bg:#08070f;--bg2:#0d0b18;--panel:#11101d;--panel2:#171426;--glass:rgba(23,20,39,.78);--line:rgba(185,163,255,.13);--line2:rgba(185,163,255,.22);--text:#f2efff;--muted:#9e99b4;--dim:#6f6989;--violet:#9b7bff;--lav:#c5b2ff;--green:#53d7a1;--red:#ff7188;--amber:#f1bc68;--cyan:#76cfff;--radius:18px;--shadow:0 20px 70px rgba(0,0,0,.35);font-family:Inter,"Space Grotesk",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;min-width:320px;background:radial-gradient(900px 540px at 83% -9%,rgba(102,62,207,.16),transparent 62%),radial-gradient(700px 440px at 0% 44%,rgba(81,54,154,.09),transparent 68%),var(--bg);color:var(--text);font-size:14px;line-height:1.45}
+    button,input,select{font:inherit}button{color:var(--text);cursor:pointer}button:disabled{opacity:.5;cursor:wait}a{color:inherit;text-decoration:none}svg{display:block}.app-shell{min-height:100vh}.sidebar{position:fixed;z-index:20;inset:0 auto 0 0;width:250px;padding:22px 15px;background:rgba(11,9,19,.93);border-right:1px solid var(--line);backdrop-filter:blur(20px);display:flex;flex-direction:column;transition:width .22s ease,transform .22s ease}.brand{display:flex;align-items:center;gap:12px;padding:3px 9px 25px}.brand-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#8f69ff,#5230aa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(117,77,228,.29);color:#fff}.brand-mark svg{width:23px;height:23px}.brand-name{font-size:12px;letter-spacing:.09em;font-weight:800;line-height:1.35}.brand-sub{color:var(--muted);font-size:10px;margin-top:3px;letter-spacing:.03em}
+    .nav-label{font-size:9px;color:var(--dim);letter-spacing:.17em;text-transform:uppercase;padding:14px 11px 7px}.nav{display:grid;gap:4px}.nav a{height:42px;display:flex;align-items:center;gap:12px;padding:0 11px;border:1px solid transparent;border-radius:11px;color:#a8a2bc;font-size:12px;transition:background .16s ease,color .16s ease,border .16s ease}.nav a:hover,.nav a.active{background:linear-gradient(100deg,rgba(137,102,255,.17),rgba(137,102,255,.035));border-color:rgba(158,126,255,.17);color:#e2d8ff}.nav a.active{box-shadow:inset 2px 0 0 var(--violet)}.nav svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.side-bottom{margin-top:auto}.safety-tile{padding:13px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(125,89,225,.13),rgba(23,20,39,.66));border-radius:14px}.safety-title{font-size:10px;letter-spacing:.1em;font-weight:800;color:var(--lav)}.safety-copy{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5}.side-foot{color:var(--dim);font-size:9px;padding:15px 10px 0}
+    .main{margin-left:250px;min-width:0;padding:0 30px 55px;transition:margin-left .22s ease}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;background:rgba(8,7,15,.82);backdrop-filter:blur(18px)}.top-left,.top-right{display:flex;align-items:center;gap:12px;min-width:0}.top-context{font-size:11px;color:var(--muted)}.top-context strong{color:var(--text);font-weight:600}.connection-pill,.pill,.tag{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid var(--line);background:rgba(21,19,35,.8);border-radius:99px;color:#c9c3db;font-size:10px;white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:var(--dim);box-shadow:0 0 0 3px rgba(125,119,147,.11)}.dot.ok{background:var(--green);box-shadow:0 0 10px rgba(83,215,161,.35)}.dot.warn{background:var(--amber)}.dot.bad{background:var(--red)}.paper-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid rgba(83,215,161,.25);border-radius:9px;color:var(--green);background:rgba(31,100,76,.12);font-size:10px;font-weight:800;letter-spacing:.1em}.icon-button{width:36px;height:36px;border:1px solid var(--line);background:rgba(19,17,31,.9);border-radius:10px;display:grid;place-items:center}.icon-button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}.menu-toggle{display:none}
+    .content{max-width:1600px;margin:0 auto}.auth-strip{display:flex;align-items:center;gap:9px;padding:13px 0 5px}.auth-strip input{width:min(330px,42vw)}.auth-note{font-size:10px;color:var(--dim)}.form-input,input,select{min-height:37px;background:#0e0c18;color:var(--text);border:1px solid var(--line2);border-radius:9px;padding:8px 11px;outline:none;min-width:0}.form-input:focus,input:focus,select:focus{border-color:rgba(155,123,255,.72);box-shadow:0 0 0 3px rgba(155,123,255,.1)}input::placeholder{color:#77718d}select{cursor:pointer}.btn{border:1px solid rgba(163,134,255,.3);border-radius:9px;padding:9px 13px;background:linear-gradient(135deg,#7652d6,#583aa8);font-size:11px;font-weight:700;box-shadow:0 7px 20px rgba(91,62,174,.18);transition:filter .15s ease,transform .15s ease}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn.secondary{background:rgba(25,22,39,.92);box-shadow:none;border-color:var(--line2);color:#d0c9e2}.btn.ghost{background:transparent;box-shadow:none;border-color:var(--line);color:#bdb6ce}.btn.danger{background:rgba(125,34,57,.26);border-color:rgba(255,113,136,.4);box-shadow:none;color:#ff9bad}.btn.small{padding:6px 9px;font-size:10px}.btn-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.message{font-size:10px;color:var(--muted);min-height:16px}.message.error{color:var(--red)}.message.success{color:var(--green)}
+    .hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(275px,.8fr);gap:14px;padding:23px 0 16px}.hero-card,.panel,.metric{border:1px solid var(--line);background:linear-gradient(148deg,rgba(23,21,39,.87),rgba(14,13,24,.89));backdrop-filter:blur(15px);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}.hero-card{padding:22px 23px;position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:230px;height:230px;right:-65px;top:-100px;background:radial-gradient(circle,rgba(145,107,255,.17),transparent 68%);pointer-events:none}.hero-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative;z-index:1}.eyebrow{font-size:9px;text-transform:uppercase;letter-spacing:.16em;color:var(--lav);font-weight:800}.hero-title{font-size:20px;letter-spacing:-.035em;margin:5px 0 0;font-weight:650}.hero-caption{font-size:10px;color:var(--muted);margin-top:6px}.balance-label{color:#a9a3ba;font-size:10px;margin-top:20px}.balance-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.balance{font-size:33px;letter-spacing:-.05em;font-weight:700;margin-top:1px}.balance-unit{font-size:12px;color:var(--muted)}.balance-change{font-size:10px;color:var(--muted)}.chart-wrap{height:130px;margin:13px -6px 0;position:relative}.chart-wrap svg{width:100%;height:100%;overflow:visible}.chart-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--dim);font-size:10px;padding:20px}.hero-side{display:grid;gap:11px}.metric{padding:15px 16px;box-shadow:none}.metric-label{color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:10px}.metric-value{font-size:21px;font-weight:680;letter-spacing:-.04em;margin-top:8px}.metric-foot{color:var(--dim);font-size:9px;margin-top:4px}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.accent{color:var(--lav)!important}
+    .page-head{display:flex;align-items:end;justify-content:space-between;gap:14px;padding:18px 0 8px}.page-head h1{margin:0;font-size:23px;letter-spacing:-.045em;font-weight:650}.page-head p{margin:6px 0 0;color:var(--muted);font-size:11px}.section-kicker{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:800;margin-bottom:6px}.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:8px 0 16px}.stat{padding:15px 16px;border:1px solid var(--line);background:rgba(18,16,31,.72);border-radius:14px;min-width:0}.stat-label{font-size:9px;color:var(--muted);display:flex;align-items:center;gap:6px}.stat-value{font-size:22px;font-weight:680;letter-spacing:-.04em;margin-top:8px;overflow-wrap:anywhere}.stat-foot{font-size:9px;color:var(--dim);margin-top:4px}
+    .section{scroll-margin-top:88px;padding:12px 0 6px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:0 0 11px}.section-head h2{margin:0;font-size:15px;letter-spacing:-.02em;font-weight:650}.section-head p{margin:4px 0 0;color:var(--muted);font-size:10px}.panel{padding:17px 18px;box-shadow:0 12px 40px rgba(0,0,0,.19)}.panel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.panel-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.panel-title h3{margin:0;font-size:12px;font-weight:650}.panel-title small{font-size:9px;color:var(--muted)}.muted{color:var(--muted)}.dim{color:var(--dim)}.tiny{font-size:9px}.small{font-size:10px}.divider{height:1px;background:var(--line);margin:13px 0}.notice{display:flex;align-items:flex-start;gap:10px;border:1px solid rgba(155,123,255,.15);border-radius:12px;background:rgba(106,76,181,.08);padding:11px 13px;color:#bdb5d1;font-size:10px;margin:8px 0 13px}.notice strong{color:var(--lav)}.notice .notice-icon{color:var(--lav);flex:none}
+    .table-wrap{width:100%;overflow:auto;border:1px solid rgba(185,163,255,.09);border-radius:11px}table{width:100%;border-collapse:collapse;min-width:680px}th,td{padding:10px 11px;border-bottom:1px solid rgba(185,163,255,.085);text-align:left;vertical-align:top;font-size:10px}th{font-size:8px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase;font-weight:750;background:rgba(255,255,255,.012);position:sticky;top:0}td{color:#d2cde0}tbody tr:hover{background:rgba(156,125,255,.045)}tbody tr:last-child td{border-bottom:0}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:9px;overflow-wrap:anywhere}.token-name{font-weight:650;color:var(--text)}.token-symbol{color:var(--muted);margin-left:5px}.tag{padding:3px 7px;font-size:8px;background:rgba(21,19,35,.9)}.tag.good{color:var(--green);border-color:rgba(83,215,161,.23)}.tag.warn{color:var(--amber);border-color:rgba(241,188,104,.24)}.tag.danger{color:var(--red);border-color:rgba(255,113,136,.27)}.tag.violet{color:var(--lav);border-color:rgba(155,123,255,.24)}.empty{padding:22px 12px;color:var(--dim);font-size:10px;text-align:center}.list{display:grid;gap:7px}.list-item{padding:10px 11px;border:1px solid rgba(185,163,255,.1);border-radius:10px;background:rgba(255,255,255,.018);font-size:10px}.list-item strong{color:#e8e1ff}.list-item .sub{color:var(--muted);font-size:9px;margin-top:4px;line-height:1.5}.details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(10,9,16,.35)}.details summary{cursor:pointer;color:#d7cfff;font-size:10px}.details-content{padding-top:10px;color:var(--muted);font-size:9px;line-height:1.6}.chip-row{display:flex;gap:6px;flex-wrap:wrap}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:grid;gap:5px;font-size:9px;color:var(--muted)}.field.full{grid-column:1/-1}.field input,.field select{width:100%}.check-row{display:flex;align-items:center;gap:8px;font-size:9px;color:var(--muted)}.check-row input{min-height:auto;accent-color:var(--violet)}pre.json{white-space:pre-wrap;overflow-wrap:anywhere;max-height:250px;overflow:auto;padding:11px;border:1px solid rgba(185,163,255,.09);border-radius:10px;background:rgba(7,6,12,.48);color:#aaa4bb;font-size:9px;line-height:1.6}.subnav{display:flex;gap:7px;flex-wrap:wrap}.subnav button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:7px 10px;font-size:9px}.subnav button.active{background:rgba(155,123,255,.16);color:var(--lav);border-color:rgba(155,123,255,.3)}.footnote{font-size:9px;color:var(--dim);line-height:1.55}.loader{display:inline-block;width:11px;height:11px;border:1.5px solid rgba(197,178,255,.25);border-top-color:var(--lav);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.toast{position:fixed;right:20px;bottom:20px;z-index:50;max-width:min(400px,calc(100vw - 40px));padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:#171426;box-shadow:var(--shadow);font-size:10px;color:var(--text);opacity:0;transform:translateY(8px);transition:all .18s ease;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.scrim{display:none}
+    .collapsed .sidebar{width:74px}.collapsed .main{margin-left:74px}.collapsed .brand-name,.collapsed .brand-sub,.collapsed .nav-label,.collapsed .nav .nav-text,.collapsed .safety-tile,.collapsed .side-foot{display:none}.collapsed .brand{padding:3px 3px 25px;justify-content:center}.collapsed .nav a{justify-content:center;padding:0}.collapsed .nav a.active{box-shadow:none}.collapsed .brand-mark{width:39px}.collapsed .nav a::after{content:attr(aria-label);position:absolute;left:66px;background:#211d31;border:1px solid var(--line2);border-radius:7px;padding:6px 8px;color:var(--text);font-size:9px;opacity:0;pointer-events:none;white-space:nowrap;transition:opacity .12s}.collapsed .nav a{position:relative}.collapsed .nav a:hover::after{opacity:1}
+    @media(max-width:1180px){.sidebar{width:220px}.main{margin-left:220px;padding-inline:22px}.collapsed .main{margin-left:74px}.hero{grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr)}.panel-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:850px){.sidebar{width:250px;transform:translateX(-101%);box-shadow:var(--shadow)}.sidebar.mobile-open{transform:translateX(0)}.main,.collapsed .main{margin-left:0;padding-inline:18px}.menu-toggle{display:grid}.scrim.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:19}.hero{grid-template-columns:1fr}.hero-side{grid-template-columns:repeat(3,minmax(0,1fr))}.top-context{display:none}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:580px){.main,.collapsed .main{padding-inline:12px}.topbar{height:60px}.top-right{gap:7px}.top-right .connection-pill{font-size:0;padding:8px}.top-right .connection-pill .dot{width:8px;height:8px}.auth-strip{flex-wrap:wrap}.auth-strip input{flex:1;width:100%}.auth-note{flex-basis:100%}.page-head{align-items:flex-start;flex-direction:column}.hero-card{padding:18px}.hero-side{grid-template-columns:1fr 1fr}.hero-side .metric:last-child{grid-column:1/-1}.balance{font-size:29px}.panel{padding:13px}.panel-grid,.panel-grid.three{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.stats-grid{gap:8px}.stat{padding:12px}.stat-value{font-size:18px}.btn-row.mobile-full .btn{flex:1}.chart-wrap{height:118px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="scrim" id="scrim"></div>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 18V6l7 8 7-8v12M5 10l7 8 7-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><div class="brand-name">HAISE AI<br>HUNTER PRO</div><div class="brand-sub">INTELLIGENCE TERMINAL</div></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav">
+        <a class="active" href="#overview" aria-label="Overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="11" width="7" height="10" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/></svg><span class="nav-text">Overview</span></a>
+        <a href="#discovery" aria-label="Discovery"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M10.8 7v7.6M7 10.8h7.6"/></svg><span class="nav-text">Token discovery</span></a>
+        <a href="#research" aria-label="Strategy research"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M7 15l4-4 3 2 6-7"/><path d="M17 6h3v3"/></svg><span class="nav-text">Strategy research</span></a>
+        <a href="#wallets" aria-label="Wallet intelligence"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18M16 14h2"/></svg><span class="nav-text">Wallet intelligence</span></a>
+        <a href="#paper" aria-label="Paper portfolio"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="m7 15 3-4 3 2 5-7"/></svg><span class="nav-text">Paper portfolio</span></a>
+      </nav>
+      <div class="nav-label">Operations</div>
+      <nav class="nav">
+        <a href="#providers" aria-label="Providers and Telegram"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.4 8.2 8 10 4.6-1.8 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span class="nav-text">Providers & alerts</span></a>
+        <a href="#kill-list" aria-label="Risk review"><svg viewBox="0 0 24 24"><path d="M12 3 3 20h18L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg><span class="nav-text">Risk review</span></a>
+      </nav>
+      <div class="side-bottom">
+        <div class="safety-tile"><div class="safety-title">● PAPER ONLY</div><div class="safety-copy">Live execution locked. Research marks are estimates and never create orders.</div></div>
+        <div class="side-foot">LOCAL INSTANCE · READ-ONLY DATA</div>
+      </div>
+    </aside>
+    <main class="main" id="main">
+      <div class="topbar">
+        <div class="top-left"><button class="icon-button menu-toggle" id="mobile-menu" type="button" aria-label="Open navigation" title="Navigation"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button class="icon-button" id="sidebar-toggle" type="button" aria-label="Collapse navigation" title="Collapse navigation"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button><div class="top-context"><strong>Research terminal</strong> <span>·</span> <span id="updated-at">Not connected</span></div></div>
+        <div class="top-right"><span class="connection-pill" id="scanner-pill" title="Crawler connection and persisted event health"><i class="dot" id="scanner-dot"></i><span id="scanner-label">Scanner unknown</span></span><span class="connection-pill" id="provider-pill" title="Provider health summary"><i class="dot" id="provider-dot"></i><span id="provider-label">Providers unknown</span></span><span class="paper-badge" title="Live trading is disabled">PAPER ONLY</span><button class="icon-button" id="top-refresh" type="button" aria-label="Refresh data" title="Refresh data"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.4-3"/></svg></button></div>
+      </div>
+      <div class="content">
+        <div class="auth-strip" id="auth-strip">
+          <input id="control-token" type="password" autocomplete="new-password" placeholder="Local API control token" aria-label="Local API control token">
+          <button class="btn" id="connect" type="button">Connect</button>
+          <span class="auth-note">Sent only to this localhost instance. Kept in memory for this tab; not saved in browser storage.</span>
+          <span class="message" id="connection-message" role="status"></span>
+        </div>
+        <section id="overview">
+          <div class="page-head"><div><div class="section-kicker">Market intelligence · 01</div><h1>Good evening, operator.</h1><p>Live observations, deterministic risk gates, and isolated strategy research.</p></div><div class="btn-row"><button class="btn secondary small" id="refresh-all" type="button">Refresh snapshot</button><button class="btn danger small" id="panic" type="button">Emergency stop</button></div></div>
+          <div class="notice"><span class="notice-icon">◆</span><span><strong>PAPER ONLY.</strong> Strict paper entries preserve all mandatory risk checks. Shadow research tracks rejected and qualifying candidates separately. Its marked returns, estimated costs, and observed liquidity are hypothetical research—not fills, executable profits, or sellability proof.</span></div>
+          <div class="hero">
+            <div class="hero-card">
+              <div class="hero-heading"><div><div class="eyebrow">Strict paper portfolio · reference account</div><div class="hero-title">Portfolio performance</div><div class="hero-caption">Realized curve from persisted closed paper positions. Open and shadow returns are excluded.</div></div><span class="tag violet" id="paper-state">Waiting for connection</span></div>
+              <div class="balance-label">Estimated paper equity</div>
+              <div class="balance-line"><div class="balance" id="equity">—</div><div class="balance-unit">SOL reference</div><div class="balance-change" id="equity-note">No paper snapshot</div></div>
+              <div class="chart-wrap"><svg id="equity-chart" viewBox="0 0 900 150" role="img" aria-label="Realized paper equity history"></svg><div class="chart-empty" id="equity-empty">Connect to view persisted paper performance.</div></div>
+            </div>
+            <div class="hero-side">
+              <div class="metric"><div class="metric-label">Realized P/L <span class="tag">STRICT PAPER</span></div><div class="metric-value" id="realized">—</div><div class="metric-foot">Closed positions only · costs modeled by paper engine</div></div>
+              <div class="metric"><div class="metric-label">Unrealized P/L <span class="tag violet">OPEN</span></div><div class="metric-value" id="unrealized">—</div><div class="metric-foot">Estimated from the position monitor</div></div>
+              <div class="metric"><div class="metric-label">Open exposure <span class="tag">PAPER</span></div><div class="metric-value" id="exposure">—</div><div class="metric-foot" id="open-count">Exposure and open position count</div></div>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat"><div class="stat-label">Candidates evaluated <span title="Persisted discovery baselines in the selected research modes">ⓘ</span></div><div class="stat-value" id="candidates-evaluated">—</div><div class="stat-foot" id="candidate-foot">Source observations only</div></div>
+            <div class="stat"><div class="stat-label">Strict entries eligible</div><div class="stat-value" id="strict-eligible">—</div><div class="stat-foot">Eligibility snapshot at signal time</div></div>
+            <div class="stat"><div class="stat-label">Forward shadow observations</div><div class="stat-value" id="shadow-observations">—</div><div class="stat-foot" id="shadow-foot">1 / 5 / 15 / 30 / 60 minute outcomes</div></div>
+            <div class="stat"><div class="stat-label">Missing outcome windows</div><div class="stat-value" id="shadow-missed">—</div><div class="stat-foot">Unavailable stays unavailable</div></div>
+          </div>
+          <div class="panel-grid">
+            <div class="panel"><div class="panel-title"><div><h3>System readiness</h3><small>Freshness and lifecycle status</small></div><span id="health-tag" class="tag">UNKNOWN</span></div><div id="health-list" class="list"><div class="empty">Connect to load authenticated system diagnostics.</div></div></div>
+            <div class="panel"><div class="panel-title"><div><h3>Paper controls</h3><small>Strict strategy selection never bypasses risk gates</small></div><span class="tag good">LIVE OFF</span><span class="tag warn">UNVALIDATED PAPER TRIAL</span></div><div class="form-grid"><label class="field full">Strict paper strategy<select id="paper-strategy"><option value="disabled">Disabled</option><option value="momentum_heuristic">Momentum heuristic</option><option value="early_launch_momentum">Early-launch momentum</option><option value="volume_acceleration">Volume acceleration</option><option value="smart_money_confirmation">Smart-money confirmation</option><option value="migration_momentum">Migration momentum</option><option value="liquidity_breakout">Liquidity breakout</option><option value="buyer_growth_acceleration">Buyer-growth acceleration</option><option value="momentum_continuation">Momentum continuation</option><option value="bonding_curve_progression">Bonding-curve progression</option><option value="pullback_recovery">Pullback recovery</option></select></label><div class="btn-row"><button class="btn small" id="save-strategy" type="button">Save strategy</button><button class="btn secondary small" id="pause" type="button">Pause evaluation</button><button class="btn secondary small" id="resume" type="button">Resume evaluation</button></div></div><div class="message" id="strategy-message">Experimental paper only; strategy selection does not establish profitability. Mandatory risk and portfolio gates remain enforced.</div></div>
+          </div>
+          <div class="panel" style="margin-top:12px"><div class="panel-title"><div><h3>Readiness evidence</h3><small>PASS requires persisted or current operational evidence; missing evidence stays visible</small></div><span id="readiness-state" class="tag warn">INSUFFICIENT EVIDENCE</span></div><div id="readiness-items" class="panel-grid"></div></div>
+        </section>
+
+        <section class="section" id="discovery">
+          <div class="section-head"><div><div class="section-kicker">Opportunity flow · 02</div><h2>Live discovery</h2><p>Observed launches and strategy-ranked candidates; source gaps remain visible.</p></div><div class="btn-row"><span class="tag violet" id="token-count">— tokens</span><button class="btn secondary small" id="market-refresh" type="button">Refresh indexed market data</button></div></div>
+          <div class="panel-grid">
+            <div class="panel"><div class="panel-title"><div><h3>Recently discovered</h3><small>On-chain crawler observations</small></div></div><div class="table-wrap"><table><thead><tr><th>Token</th><th>Mint</th><th>Age</th><th>Market</th><th>Liquidity</th><th>Source time</th><th>Details</th></tr></thead><tbody id="tokens"></tbody></table></div><div class="empty" id="tokens-empty">No recent discoveries are persisted.</div></div>
+            <div class="panel"><div class="panel-title"><div><h3>Ranked opportunities</h3><small>Scores explain inputs; they are not profit probabilities</small></div></div><div class="table-wrap"><table><thead><tr><th>Token</th><th>Score</th><th>Coverage</th><th>Risk</th><th>Strict gate</th><th>Evidence</th></tr></thead><tbody id="opportunities"></tbody></table></div><div class="empty" id="opportunities-empty">No ranked candidate is currently available.</div></div>
+          </div>
+          <div class="panel" style="margin-top:12px"><div class="panel-title"><div><h3>Observed activity</h3><small>PumpPortal persisted events and indexed market windows</small></div><span class="tag" id="events-count">— events</span></div><div class="table-wrap"><table><thead><tr><th>Observed</th><th>Event</th><th>Mint</th><th>Signature</th><th>Provider</th></tr></thead><tbody id="events"></tbody></table></div><div class="empty" id="events-empty">No persisted event rows returned.</div></div>
+        </section>
+
+        <section class="section" id="research">
+          <div class="panel"><div class="panel-title"><h3>Machine learning experiments</h3><span class="tag violet">PAPER RESEARCH</span></div>
+            <pre id="ml-edge" style="white-space:pre-wrap">Connect to view model results.</pre>
+            <details><summary>Datasets, training and model comparisons</summary><pre id="ml-details" style="white-space:pre-wrap"></pre></details>
+          </div>
+          <div class="section-head"><div><div class="section-kicker">Independent strategy evaluation · 03</div><h2>Strategy research</h2><p>Forward marks are live observations. Historical replay is a separate chronological sample.</p></div><div class="subnav" role="tablist" aria-label="Research dataset"><button type="button" class="active" data-research-mode="forward_live">Forward live</button><button type="button" data-research-mode="historical_replay">Historical replay</button></div></div>
+          <div class="panel-grid three">
+            <div class="metric"><div class="metric-label">Strict paper <span class="tag">PORTFOLIO ORDERS</span></div><div class="metric-value" id="strict-trades">—</div><div class="metric-foot" id="strict-result">Closed strict paper positions; shadow is excluded.</div></div>
+            <div class="metric"><div class="metric-label">Shadow research <span class="tag violet">NO ORDERS</span></div><div class="metric-value" id="shadow-sample">—</div><div class="metric-foot" id="shadow-result">Waiting for outcome observations.</div></div>
+            <div class="metric"><div class="metric-label">Strict entry contract <span class="tag warn">FAIL-CLOSED</span></div><div class="metric-value" id="strict-contract">—</div><div class="metric-foot" id="strict-contract-note">Capability gaps are distinct from observed token risks.</div></div>
+          </div>
+          <div class="panel-grid" style="margin-top:12px">
+            <div class="panel"><div class="panel-title"><div><h3>Potential-upside research watchlist</h3><small id="shortlist-note">Evidence-ranked relative candidates · scores are not return probabilities</small></div><span class="tag violet" id="shortlist-count">—</span></div><div class="table-wrap"><table><thead><tr><th>Candidate</th><th>Score / coverage</th><th>1m follow-through</th><th>Reason / warning</th></tr></thead><tbody id="shortlist"></tbody></table></div><div class="empty" id="shortlist-empty">No candidate has a timestamped pre-anchor score yet.</div></div>
+            <div class="panel"><div class="panel-title"><div><h3>Discovery vs ranked outcomes</h3><small>Fixed score threshold · matched forward observations · exploratory only</small></div><span class="tag" id="comparison-state">—</span></div><div id="ranking-comparison" class="list"><div class="empty">Waiting for matched baseline and ranked outcomes.</div></div></div>
+          </div>
+          <div class="panel-grid" style="margin-top:12px">
+            <div class="panel"><div class="panel-title"><div><h3>Signal availability and rejection diagnostics</h3><small>Latest persisted evaluation per mint · missing evidence is separated from observed failures</small></div><span class="tag violet" id="strategy-diagnostic-sample">—</span></div><div id="strategy-diagnostics" class="list"><div class="empty">Waiting for strategy evaluations.</div></div></div>
+            <div class="panel"><div class="panel-title"><div><h3>Chronological threshold study</h3><small>Training selects; newest observations remain out of sample · runtime thresholds unchanged</small></div><span class="tag" id="threshold-study-state">—</span></div><div id="walk-forward-thresholds" class="list"><div class="empty">Waiting for timestamp-valid, cost-screened outcomes.</div></div></div>
+          </div>
+          <div class="panel" style="margin-top:12px"><div class="panel-title"><div><h3>Independent strategy cohorts</h3><small>Signal, discovery, seeded-random and no-trade controls · selected horizon</small></div><span class="tag" id="strategy-comparison-state">—</span></div><div id="strategy-comparison" class="list"><div class="empty">Waiting for point-in-time strategy cohorts.</div></div></div>
+          <div class="panel" style="margin-top:12px"><div class="panel-title"><div><h3>Retrospective missed marked moves</h3><small>Discovery marks reaching at least 2× at 60 minutes · no executable trade or sellability claim</small></div><span class="tag warn" id="missed-opportunity-count">—</span></div><div id="missed-opportunities" class="list"><div class="empty">Loading integrity-checked outcomes.</div></div></div>
+          <div class="panel" style="margin-top:12px">
+            <div class="panel-title"><div><h3>Candidate follow-through</h3><small id="research-explainer">Choose a candidate to inspect actual horizon observations and rejection evidence.</small></div><div class="btn-row"><label class="small muted" for="horizon">Outcome horizon</label><select id="horizon"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Token / strategy</th><th>Mode</th><th>Signal</th><th>Strict decision</th><th>Anchor</th><th>1m</th><th>5m</th><th>15m</th><th>30m</th><th>60m</th><th>Evidence</th></tr></thead><tbody id="research-candidates"></tbody></table></div><div class="empty" id="research-empty">No persisted research episodes are available in this mode yet.</div>
+            <div id="candidate-detail" class="details-content"></div>
+          </div>
+          <div class="panel-grid" style="margin-top:12px">
+            <div class="panel"><div class="panel-title"><div><h3>What blocks strict entries?</h3><small>Counts by evidence type and message</small></div></div><div id="blockers" class="list"><div class="empty">Connect to load blocker audit.</div></div></div>
+            <div class="panel"><div class="panel-title"><div><h3>Observed feature associations</h3><small>Spearman rank correlation against estimated net return; exploratory, not causal</small></div></div><div class="btn-row" style="margin-bottom:10px"><select id="correlation-horizon" aria-label="Correlation outcome horizon"><option value="1">1m outcome</option><option value="5">5m outcome</option><option value="15">15m outcome</option><option value="30">30m outcome</option><option value="60">60m outcome</option></select></div><div id="correlations" class="list"><div class="empty">Insufficient outcomes for feature associations.</div></div></div>
+          </div>
+          <div class="notice"><span class="notice-icon">ⓘ</span><span>Shadow marks are observed prices, not fills. Version 3 net estimates model constant-product buy and sell impact from half of indexed pool liquidity, apply configured slippage once to proceeds, then charge swap, network and priority fees. Out-of-domain positions and missing inputs show net as unavailable. Performance medians and ranking comparisons include only outcomes whose anchor and mark price provenance passed source checks; other calculated returns remain visibly unverified. This is not a sell simulation or sellability proof. Pump curve prices are reserve-derived and cross-checked against marketCapSol; curve reserves are not strict pool-liquidity evidence. Timestamps are UTC-normalized and displayed in the browser's local time.</span></div>
+        </section>
+
+        <section class="section" id="paper">
+          <div class="section-head"><div><div class="section-kicker">Simulated account · 04</div><h2>Paper portfolio</h2><p>Strict portfolio positions are fully separate from shadow observations.</p></div><span class="paper-badge">PAPER ONLY · NO SOL SPENT</span></div>
+          <div class="panel-grid">
+            <div class="panel"><div class="panel-title"><div><h3>Open and recent positions</h3><small>Confirmed simulated fills only</small></div><span class="tag" id="position-count">—</span></div><div class="table-wrap"><table><thead><tr><th>Mint</th><th>Strategy</th><th>State</th><th>Cost</th><th>Realized</th><th>Unrealized</th></tr></thead><tbody id="positions"></tbody></table></div><div class="empty" id="positions-empty">No paper positions are available.</div></div>
+            <div class="panel"><div class="panel-title"><div><h3>Realized performance</h3><small>Only reconciled closed paper positions; not a profitability claim</small></div></div><div id="performance-summary" class="list"><div class="empty">Connect to load paper performance.</div></div><div class="divider"></div><div class="panel-title"><div><h3>Stored-data strategy replay</h3><small>Walk-forward and out-of-sample diagnostics</small></div></div><div id="backtest-summary" class="list"><div class="empty">Connect to load replay data.</div></div></div>
+          </div>
+          <div class="panel" style="margin-top:12px"><div class="panel-title"><div><h3>Independent paper research books</h3><small>Signal-driven virtual A/B/C books; hypothetical only and separate from strict paper orders</small></div><span class="tag violet">PAPER ONLY</span></div><div id="research-portfolios" class="panel-grid"><div class="empty">Connect to load the isolated research books.</div></div></div>
+        </section>
+
+        <section class="section" id="wallets">
+          <div class="section-head"><div><div class="section-kicker">Public address intelligence · 05</div><h2>Wallet & developer analysis</h2><p>Public addresses only. On-chain balances are not complete realized trading performance.</p></div></div>
+          <div class="panel-grid">
+            <div class="panel"><div class="panel-title"><div><h3>Watch public wallet</h3><small>Add and remove addresses monitored through bounded read-only RPC polling</small></div><span class="tag" id="wallet-count">— watched</span></div><form id="wallet-form" class="btn-row"><input class="form-input" id="wallet-address" aria-label="Public Solana wallet address" placeholder="Public Solana address"><button class="btn small" type="submit">Add address</button></form><div class="message" id="wallet-message" role="status"></div><div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Address</th><th>Realized estimate</th><th>Win rate</th><th>Observed swaps</th><th>Recent activity</th><th>Actions</th></tr></thead><tbody id="wallet-list"></tbody></table></div><div class="empty" id="wallet-empty">No public wallet has been added.</div><div class="footnote" style="margin-top:9px">RPC activity and indexed holdings can be incomplete. Unknown fees, transfers, account closures and partial history prevent a complete wallet P/L claim.</div></div>
+            <div class="panel"><div class="panel-title"><div><h3>Developer intelligence</h3><small>Source-backed launches and evidence records</small></div></div><form id="developer-form" class="btn-row"><input class="form-input" id="developer-address" aria-label="Developer wallet address" placeholder="Developer wallet address"><button class="btn secondary small" type="submit">Analyze wallet</button></form><div class="divider"></div><div id="developer-result" class="empty">Load a discovered token to see its creator, or enter a public address above. No private keys are required.</div><pre class="json" id="developer-json" hidden></pre><div class="footnote">A shared funder or co-trading pattern alone is not proof of common control or malicious intent.</div></div>
+          </div>
+        </section>
+
+        <section class="section" id="providers">
+          <div class="section-head"><div><div class="section-kicker">Data operations · 06</div><h2>Providers & Telegram</h2><p>Credentials stay on the local service. Provider changes are applied after a restart.</p></div></div>
+          <div class="panel-grid">
+            <div class="panel"><div class="panel-title"><div><h3>Connectivity</h3><small>Only recent successful probes are marked healthy</small></div><button class="btn secondary small" id="provider-refresh" type="button">Refresh probes</button></div><div id="provider-list" class="list"><div class="empty">Connect to load provider health.</div></div><pre class="json" id="configuration-json" hidden></pre></div>
+            <div class="panel"><div class="panel-title"><div><h3>Local provider setup</h3><small>Saved to the existing project .env; restart required</small></div><span class="tag good">SECRETS REDACTED</span></div><form id="provider-form" class="form-grid">
+              <label class="field full">Helius API key<input id="helius-key" type="password" autocomplete="new-password" placeholder="Leave blank to keep current key"></label>
+              <label class="check-row field full"><input id="public-rpc-fallback" type="checkbox"> Enable shared free Solana RPC fallback (best-effort, rate-limited)</label>
+              <label class="field full">Telegram bot token<input id="telegram-token" type="password" autocomplete="new-password" placeholder="Leave blank to keep current token"></label>
+              <label class="field full">Telegram recipient chat IDs<input id="telegram-chat-ids" placeholder="Numeric private chat or group IDs"></label>
+              <label class="field full">Telegram admin user IDs<input id="telegram-user-ids" placeholder="Numeric user IDs allowed to issue commands"></label>
+              <div class="check-row"><input id="clear-helius" type="checkbox"> Clear Helius key</div><div class="check-row"><input id="clear-telegram" type="checkbox"> Clear Telegram token</div>
+              <div class="check-row"><input id="clear-chats" type="checkbox"> Clear chat IDs</div><div class="check-row"><input id="clear-users" type="checkbox"> Clear admin IDs</div>
+              <div class="btn-row field full"><button class="btn small" type="submit">Save provider settings</button><button class="btn secondary small" id="telegram-test" type="button">Send test alert</button><span class="message" id="provider-message" role="status"></span></div>
+            </form><div id="setup-summary" class="footnote" style="margin-top:10px">No credential values are returned to this page or written to browser storage.</div></div>
+            <div class="panel"><div class="panel-title"><div><h3>Telegram notification preferences</h3><small>Routine alerts can be filtered; critical risk, system, provider warning and simulated trade alerts ignore category filters and quiet hours</small></div><span class="tag violet">LOCAL SETTINGS</span></div><form id="telegram-preferences-form" class="form-grid">
+              <label class="field full">Notification categories<input id="telegram-categories" maxlength="300" placeholder="* for all, or comma-separated category IDs"><small>research-watchlist, qualified-paper, provider-recovery, hourly-paper-summary, daily-paper-summary, deployment-status</small></label>
+              <label class="field full">Quiet hours<input id="telegram-quiet-hours" maxlength="11" placeholder="HH:MM-HH:MM (server local time)"><small>Leave blank to disable quiet hours. Example: 22:00-07:00. High-priority categories remain enabled.</small></label>
+              <div class="btn-row field full"><button class="btn small" type="submit">Save notification preferences</button><span class="message" id="telegram-preferences-message" role="status"></span></div>
+            </form></div>
+          </div>
+        </section>
+
+        <section class="section" id="kill-list">
+          <div class="section-head"><div><div class="section-kicker">Evidence review · 07</div><h2>Risk review & kill list</h2><p>Confirmed entries require evidence. Pending entries do not automatically establish wrongdoing.</p></div><span id="kill-summary" class="tag">Not connected</span></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Entity</th><th>Reason</th><th>Confidence</th><th>Review status</th><th>Source</th><th>Recorded</th></tr></thead><tbody id="kill-list-rows"></tbody></table></div><div class="empty" id="kill-empty">No persisted kill-list entries were returned.</div></div>
+        </section>
+        <div class="footnote" style="padding:18px 3px 0">HAISE AI HUNTER PRO · source data can be incomplete or stale. Scores are deterministic evidence summaries, not probabilities of profit. Live trading is disabled in configuration and is not available from this dashboard.</div>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (() => {
+      "use strict";
+      let controlToken = "";
+      let refreshInFlight = false;
+      let researchMode = "forward_live";
+      let researchCandidates = [];
+      let currentData = {};
+      let dashboardRequestsActive = 0;
+      const dashboardRequestQueue = [];
+      const $ = (id) => document.getElementById(id);
+      const fmt = (value, digits) => {
+        if (value === null || value === undefined || value === "" || !Number.isFinite(Number(value))) return "unknown";
+        return Number(value).toLocaleString(undefined, {maximumFractionDigits: digits === undefined ? 4 : digits, minimumFractionDigits: 0});
+      };
+      const fmtSolPrice = (value) => {
+        if (value === null || value === undefined || value === "" || !Number.isFinite(Number(value))) return "unknown";
+        const number = Number(value);
+        if (number === 0) return "0 SOL (source value)";
+        return Math.abs(number) < 0.000001 || Math.abs(number) >= 1000000
+          ? number.toExponential(5) + " SOL"
+          : number.toLocaleString(undefined, {maximumSignificantDigits: 7}) + " SOL";
+      };
+      const pct = (value, digits) => {
+        if (value === null || value === undefined || !Number.isFinite(Number(value))) return "unknown";
+        const percentage = Number(value) * 100;
+        return Math.abs(percentage) >= 1e6
+          ? percentage.toExponential(2) + "%"
+          : percentage.toFixed(digits === undefined ? 1 : digits) + "%";
+      };
+      const priceProvenanceChecked = (evidence) => {
+        const data = evidence && typeof evidence === "object" ? evidence : {};
+        return ["provider_fields_cross_checked_not_chain_verified", "dex_price_unit_consistency_checked_not_chain_verified"].includes(data.anchor_price_quality)
+          && ["usd_sol_conversion_consistent", "native_quote_and_usd_sol_crosscheck_consistent", "native_quote_observed"].includes(data.mark_price_quality);
+      };
+      const returnIsComparable = (outcome) => outcome && outcome.return_comparable === true && outcome.horizon_timestamp_status === "valid";
+      const returnIntegrity = (outcome) => outcome && outcome.return_integrity_status || "legacy_unverified";
+      const returnIntegrityNote = (outcome) => {
+        const horizonState = outcome && outcome.horizon_timestamp_status;
+        if (horizonState && horizonState !== "valid") return "Horizon timestamp check: " + horizonState.replaceAll("_", " ") + "; raw outcome retained and excluded from comparative statistics.";
+        const state = returnIntegrity(outcome);
+        if (state === "invalid_gross_ratio") return "Gross ratio is mathematically invalid below −100%; raw value retained and excluded from statistics.";
+        if (state === "extreme_unverified") return "Extreme move exceeds 100× and lacks chain-verified prices at both endpoints; raw value retained and excluded from statistics.";
+        if (state === "pool_predates_pump_launch_anchor") return "Pool creation time predates this Pump.fun create anchor; raw return retained but excluded pending timestamp/source review.";
+        if (state === "pool_created_after_observation") return "Pool creation time is later than this price observation; raw return retained but excluded pending timestamp review.";
+        if (state === "invalid_pool_creation_timestamp") return "Pool creation timestamp is invalid; raw return retained but excluded pending review.";
+        if (state === "unverified_price_provenance" || state === "legacy_unverified") return "Price provenance is incomplete; raw return retained and excluded from comparative statistics.";
+        if (state === "chain_verified_extreme") return "Extreme move has chain-verified anchor and mark price evidence.";
+        return "Anchor and mark have source-level cross-checks; this remains a research estimate, not executable P/L.";
+      };
+      const date = (value) => {
+        if (!value) return "unknown";
+        const parsed = new Date(value);
+        return Number.isNaN(parsed.getTime()) ? "unknown" : parsed.toLocaleString();
+      };
+      const short = (value, size) => {
+        const text = String(value || "");
+        const n = size || 8;
+        return text.length > n * 2 ? text.slice(0, n) + "…" + text.slice(-n) : text || "unknown";
+      };
+      const setText = (id, value) => { const node = $(id); if (node) node.textContent = value === null || value === undefined || value === "" ? "unknown" : String(value); };
+      const el = (tag, value, className) => {
+        const node = document.createElement(tag);
+        if (value !== undefined && value !== null) node.textContent = String(value);
+        if (className) node.className = className;
+        return node;
+      };
+      const clear = (id) => { const node = $(id); if (node) node.replaceChildren(); };
+      function toast(message, error) {
+        const node = $("toast");
+        node.textContent = message;
+        node.style.borderColor = error ? "rgba(255,113,136,.38)" : "rgba(155,123,255,.28)";
+        node.classList.add("show");
+        window.clearTimeout(toast.timer);
+        toast.timer = window.setTimeout(() => node.classList.remove("show"), 3500);
+      }
+      async function request(path, method, body, timeoutMs) {
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), timeoutMs || 10000);
+        try {
+          const response = await fetch(path, {
+            method: method || "GET",
+            headers: Object.assign({"Accept": "application/json"}, controlToken ? {"Authorization": "Bearer " + controlToken} : {}, body ? {"Content-Type": "application/json"} : {}),
+            body: body ? JSON.stringify(body) : undefined,
+            cache: "no-store",
+            signal: controller.signal
+          });
+          const raw = await response.text();
+          let data = {};
+          try { data = raw ? JSON.parse(raw) : {}; } catch (_) { data = {detail: raw || response.statusText}; }
+          if (!response.ok) {
+            const detail = typeof data.detail === "string" ? data.detail : data.detail && data.detail.message ? data.detail.message : data.message || response.statusText;
+            throw new Error("HTTP " + response.status + ": " + String(detail).slice(0, 280));
+          }
+          return data;
+        } catch (error) {
+          if (error && error.name === "AbortError") throw new Error("Request timed out. Check provider and service health before repeating a control action.");
+          throw error;
+        } finally { window.clearTimeout(timer); }
+      }
+      const get = (path, timeout) => request(path, "GET", null, timeout);
+      const post = (path, body, timeout) => request(path, "POST", body || {}, timeout);
+      const del = (path) => request(path, "DELETE");
+      function setConnection(message, isError) {
+        const node = $("connection-message");
+        node.textContent = message || "";
+        node.className = "message" + (isError ? " error" : message ? " success" : "");
+      }
+      function appendCell(row, content, className) {
+        const td = document.createElement("td");
+        if (content instanceof Node) td.appendChild(content);
+        else td.textContent = content === undefined || content === null ? "unknown" : String(content);
+        if (className) td.className = className;
+        row.appendChild(td);
+        return td;
+      }
+      function emptyToggle(id, hasRows) { const node = $(id); if (node) node.hidden = !!hasRows; }
+      function renderTag(text, type) { return el("span", text, "tag " + (type || "")); }
+      function providerState(item) {
+        return item.health_state || (!item.configured ? "unconfigured" : item.healthy === true ? "healthy" : item.healthy === false ? "unhealthy" : "not probed");
+      }
+      function renderProviders(health, setup) {
+        const root = $("provider-list");
+        root.replaceChildren();
+        const providers = Array.isArray(health.providers) ? health.providers : [];
+        providers.forEach((item) => {
+          const state = providerState(item);
+          const color = state === "healthy" ? "good" : state === "unhealthy" ? "danger" : "warn";
+          const row = el("div", null, "list-item");
+          const top = el("div", null);
+          top.append(el("strong", item.name || "Provider"), document.createTextNode(" "));
+          top.appendChild(renderTag(state.toUpperCase(), color));
+          const age = Number.isFinite(item.last_success_age_seconds) ? "Last success " + fmt(item.last_success_age_seconds, 0) + "s ago" : "No recent successful probe";
+          row.append(top, el("div", age + (item.message ? " · " + item.message : ""), "sub"));
+          root.appendChild(row);
+        });
+        const rpc = health.rpc || {};
+        (rpc.providers || []).forEach((item) => {
+          const state = item.health_state || (item.healthy === true ? "healthy" : item.healthy === false ? "unhealthy" : "not probed");
+          const row = el("div", null, "list-item");
+          row.append(el("strong", item.provider || "Solana RPC"), document.createTextNode(" "), renderTag(state.toUpperCase(), state === "healthy" ? "good" : state === "unhealthy" ? "danger" : "warn"));
+          row.appendChild(el("div", Number.isFinite(item.last_success_age_seconds) ? "Success " + fmt(item.last_success_age_seconds, 0) + "s ago" : "No successful probe recorded", "sub"));
+          root.appendChild(row);
+        });
+        const telegramConfigured = setup && setup.credentials && setup.credentials.telegram_bot_token_configured && setup.credentials.telegram_chat_ids_configured;
+        const telegram = el("div", null, "list-item");
+        telegram.append(el("strong", "Telegram"), document.createTextNode(" "), renderTag(telegramConfigured ? "CONFIGURED" : "NOT CONFIGURED", telegramConfigured ? "good" : "warn"));
+        telegram.appendChild(el("div", "Command access is restricted to configured chat and admin IDs. Delivery status is reported only after an actual test send.", "sub"));
+        root.appendChild(telegram);
+        if (!root.children.length) root.appendChild(el("div", "No provider health records are available.", "empty"));
+        const failed = providers.some((p) => p.healthy === false) || (rpc.providers || []).some((p) => p.healthy === false);
+        const healthy = providers.some((p) => p.healthy === true) || (rpc.providers || []).some((p) => p.healthy === true);
+        $("provider-dot").className = "dot " + (failed && !healthy ? "bad" : healthy ? "ok" : "warn");
+        setText("provider-label", failed && !healthy ? "Providers degraded" : healthy ? "Provider data available" : "Providers unverified");
+      }
+      function renderHealth(status, health, config) {
+        const crawler = status.crawler_state || "unknown";
+        const crawlerOkay = status.crawler_ready === true && status.crawler_connected === true;
+        $("scanner-dot").className = "dot " + (crawlerOkay ? "ok" : crawler === "reconnecting" || crawler === "connecting" ? "warn" : "bad");
+        setText("scanner-label", crawlerOkay ? "Scanner receiving" : "Scanner " + crawler);
+        const root = $("health-list");
+        root.replaceChildren();
+        const items = [
+          ["Crawler", crawler + (status.crawler_persisted_token_event_count ? " · " + fmt(status.crawler_persisted_token_event_count, 0) + " persisted token events" : ""), crawlerOkay ? "good" : "warn"],
+          ["Last persisted discovery", date(status.crawler_last_persisted_token_event_at), status.crawler_last_persisted_token_event_at ? "good" : "warn"],
+          ["Position monitor", status.position_monitor && status.position_monitor.healthy === true ? "Healthy" : status.position_monitor && status.position_monitor.enabled === false ? "Disabled" : "Unverified", status.position_monitor && status.position_monitor.healthy === true ? "good" : "warn"],
+          ["Market enrichment", status.market_enrichment && status.market_enrichment.last_success_at ? "Last success " + date(status.market_enrichment.last_success_at) : "No verified recent success", status.market_enrichment && status.market_enrichment.last_error_type ? "danger" : "warn"],
+          ["Research sampler", status.shadow_research && status.shadow_research.last_success_at ? "Last cycle " + date(status.shadow_research.last_success_at) : "Waiting for a due candidate", status.shadow_research && status.shadow_research.last_error_type ? "danger" : "warn"],
+          ["Live execution", config && config.mode && config.mode.live_trading_enabled === false ? "Disabled" : "Configuration not verified", config && config.mode && config.mode.live_trading_enabled === false ? "good" : "danger"]
+        ];
+        items.forEach((item) => {
+          const row = el("div", null, "list-item");
+          row.append(el("strong", item[0]), document.createTextNode(" "), renderTag(item[1], item[2]));
+          root.appendChild(row);
+        });
+        $("health-tag").textContent = crawlerOkay ? "SCANNING" : "DEGRADED";
+        $("health-tag").className = "tag " + (crawlerOkay ? "good" : "warn");
+      }
+      function renderReadiness(report) {
+        const root = $("readiness-items");
+        root.replaceChildren();
+        const items = report && Array.isArray(report.items) ? report.items : [];
+        setText("readiness-state", report && report.overall || "UNAVAILABLE");
+        $("readiness-state").className = "tag " + (report && report.overall === "PASS" ? "good" : report && report.overall === "FAIL" ? "danger" : "warn");
+        items.forEach((item) => {
+          const card = el("div", null, "list-item");
+          const kind = item.status === "PASS" ? "good" : item.status === "FAIL" ? "danger" : "warn";
+          card.append(el("strong", item.name), document.createTextNode(" "), renderTag(item.status, kind));
+          card.appendChild(el("div", item.evidence || "No supporting evidence returned.", "sub"));
+          root.appendChild(card);
+        });
+        if (!items.length) root.appendChild(el("div", "Authenticated readiness evidence is unavailable.", "empty"));
+      }
+      function renderEquityChart(history) {
+        const svg = $("equity-chart");
+        svg.replaceChildren();
+        const points = history && Array.isArray(history.points) ? history.points : [];
+        const empty = $("equity-empty");
+        if (!points.length) {
+          empty.hidden = false;
+          empty.textContent = "No completed strict paper positions yet. No equity curve is fabricated.";
+          return;
+        }
+        empty.hidden = true;
+        const values = points.map((point) => Number(point.equity_sol)).filter(Number.isFinite);
+        if (!values.length) { empty.hidden = false; empty.textContent = "Persisted paper curve values are unavailable."; return; }
+        const min = Math.min.apply(null, values);
+        const max = Math.max.apply(null, values);
+        const range = max - min || Math.max(Math.abs(max) * 0.01, 0.0001);
+        const coords = points.map((point, index) => {
+          const x = 10 + (index / Math.max(1, points.length - 1)) * 880;
+          const y = 132 - ((Number(point.equity_sol) - min) / range) * 112;
+          return [x, y];
+        });
+        const line = coords.map((point, index) => (index ? "L" : "M") + point[0].toFixed(1) + " " + point[1].toFixed(1)).join(" ");
+        const area = line + " L " + coords[coords.length - 1][0].toFixed(1) + " 145 L " + coords[0][0].toFixed(1) + " 145 Z";
+        const fill = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        fill.setAttribute("d", area); fill.setAttribute("fill", "url(#equityGradient)");
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", line); path.setAttribute("fill", "none"); path.setAttribute("stroke", "#a88cff"); path.setAttribute("stroke-width", "2.5"); path.setAttribute("stroke-linecap", "round"); path.setAttribute("stroke-linejoin", "round");
+        const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+        const gradient = document.createElementNS("http://www.w3.org/2000/svg", "linearGradient"); gradient.setAttribute("id", "equityGradient"); gradient.setAttribute("x1", "0"); gradient.setAttribute("x2", "0"); gradient.setAttribute("y1", "0"); gradient.setAttribute("y2", "1");
+        const stop1 = document.createElementNS("http://www.w3.org/2000/svg", "stop"); stop1.setAttribute("offset", "0"); stop1.setAttribute("stop-color", "#9270ff"); stop1.setAttribute("stop-opacity", ".3");
+        const stop2 = document.createElementNS("http://www.w3.org/2000/svg", "stop"); stop2.setAttribute("offset", "1"); stop2.setAttribute("stop-color", "#9270ff"); stop2.setAttribute("stop-opacity", "0");
+        gradient.append(stop1, stop2); defs.appendChild(gradient); svg.append(defs, fill, path);
+      }
+      function renderTokenMarketChart(container, observations) {
+        const title = el("div", "Indexed token price history · source observations", "panel-title");
+        container.appendChild(title);
+        const points = (observations || []).filter((row) => {
+          const values = row.observed_values || {};
+          return row.event_type === "market_snapshot" && values.status === "observed" && Number.isFinite(Number(values.price_sol_estimate)) && Number(values.price_sol_estimate) > 0;
+        }).slice().reverse();
+        if (points.length < 2) {
+          container.appendChild(el("div", "Fewer than two source-observed prices are persisted; no chart is drawn.", "empty"));
+          return;
+        }
+        const values = points.map((row) => Number(row.observed_values.price_sol_estimate));
+        const min = Math.min.apply(null, values), max = Math.max.apply(null, values), range = max - min || Math.max(max * 0.01, 1e-10);
+        const coords = values.map((value, index) => [20 + index * (860 / Math.max(1, values.length - 1)), 118 - ((value - min) / range) * 96]);
+        const pathText = coords.map((point, index) => (index ? "L" : "M") + point[0].toFixed(1) + " " + point[1].toFixed(1)).join(" ");
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", "0 0 900 140"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Source-observed token price history in SOL"); svg.style.width = "100%"; svg.style.height = "130px";
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path"); path.setAttribute("d", pathText); path.setAttribute("fill", "none"); path.setAttribute("stroke", "#a88cff"); path.setAttribute("stroke-width", "2.2"); path.setAttribute("stroke-linecap", "round"); path.setAttribute("stroke-linejoin", "round");
+        svg.appendChild(path);
+        coords.forEach((point, index) => { const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle"); circle.setAttribute("cx", point[0]); circle.setAttribute("cy", point[1]); circle.setAttribute("r", "3"); circle.setAttribute("fill", "#c5b2ff"); circle.setAttribute("title", date(points[index].observed_at) + " · " + fmtSolPrice(values[index])); svg.appendChild(circle); });
+        container.appendChild(svg);
+        container.appendChild(el("div", points.length + " persisted market snapshots · " + date(points[0].observed_at) + " to " + date(points[points.length - 1].observed_at) + " · price in SOL", "footnote"));
+      }
+      function renderTokenTables(tokens, opportunities) {
+        const tokenBody = $("tokens"); tokenBody.replaceChildren();
+        tokens.forEach((entry) => {
+          const row = document.createElement("tr");
+          const token = entry.token || entry;
+          const label = el("span", (token.symbol || token.name || short(token.mint, 6)) + (token.symbol && token.name ? " · " + token.name : ""), "token-name");
+          appendCell(row, label);
+          appendCell(row, short(token.mint, 7), "mono");
+          appendCell(row, token.created_at ? age(token.created_at) : "unknown");
+          appendCell(row, token.market_cap_sol === null || token.market_cap_sol === undefined ? "unknown" : fmt(token.market_cap_sol, 2) + " SOL mcap");
+          const market = entry.market_data || {};
+          const marketValues = market.values || {};
+          const observedLiquidity = market.status === "observed" ? marketValues.liquidity_sol_estimate : null;
+          const liquidityKind = marketValues.liquidity_kind || "indexed pool liquidity";
+          const liquidityLabel = liquidityKind === "pump_curve_real_quote_reserve_not_dex_pool_liquidity"
+            ? "SOL curve reserve · not pool liquidity"
+            : "SOL indexed pool liquidity";
+          appendCell(row, observedLiquidity === null || observedLiquidity === undefined
+            ? "unknown"
+            : fmt(observedLiquidity, 3) + " " + liquidityLabel + (market.stale ? " · stale" : ""));
+          appendCell(row, date(token.last_event_at));
+          const action = el("button", "Inspect", "btn ghost small"); action.type = "button"; action.title = "Load source observations and developer evidence";
+          action.addEventListener("click", () => inspectToken(token.mint));
+          appendCell(row, action);
+          tokenBody.appendChild(row);
+        });
+        emptyToggle("tokens-empty", tokens.length > 0);
+        setText("token-count", tokens.length + " tokens");
+        const oppBody = $("opportunities"); oppBody.replaceChildren();
+        opportunities.forEach((entry) => {
+          const row = document.createElement("tr");
+          const token = entry.token || {};
+          const opp = entry.opportunity || {};
+          appendCell(row, token.symbol || token.name || short(token.mint, 6));
+          appendCell(row, fmt(opp.score, 1));
+          appendCell(row, opp.confidence === null || opp.confidence === undefined ? "unknown" : pct(opp.confidence, 0));
+          appendCell(row, token.risk_classification || token.risk_state || "UNKNOWN");
+          appendCell(row, opp.entry_eligible ? "Strict eligible at observation" : "Blocked / awaiting evidence");
+          const details = document.createElement("details");
+          const summary = el("summary", "Explain score");
+          const content = el("div", null, "details-content");
+          const reasons = (opp.reasons_to_reject || opp.missing_evidence || opp.reasons_to_enter || []).slice(0, 8);
+          reasons.forEach((reason) => content.appendChild(el("div", "• " + reason)));
+          if (!reasons.length) content.appendChild(el("div", "No recorded explanation available."));
+          details.append(summary, content);
+          appendCell(row, details);
+          oppBody.appendChild(row);
+        });
+        emptyToggle("opportunities-empty", opportunities.length > 0);
+      }
+      function age(value) {
+        const when = new Date(value).getTime();
+        if (!Number.isFinite(when)) return "unknown";
+        const seconds = Math.max(0, (Date.now() - when) / 1000);
+        return seconds < 60 ? Math.round(seconds) + "s" : seconds < 3600 ? Math.floor(seconds / 60) + "m" : Math.floor(seconds / 3600) + "h";
+      }
+      function renderEvents(events) {
+        const body = $("events"); body.replaceChildren();
+        events.forEach((event) => {
+          const row = document.createElement("tr");
+          appendCell(row, date(event.observed_at));
+          appendCell(row, event.event_type || "unknown");
+          appendCell(row, short(event.mint, 7), "mono");
+          appendCell(row, short(event.signature, 7), "mono");
+          appendCell(row, event.source || "PumpPortal WebSocket");
+          body.appendChild(row);
+        });
+        setText("events-count", events.length + " events");
+        emptyToggle("events-empty", events.length > 0);
+      }
+      function renderCandidates(rows) {
+        researchCandidates = rows || [];
+        const body = $("research-candidates"); body.replaceChildren();
+        const horizonNames = [1, 5, 15, 30, 60];
+        researchCandidates.forEach((candidate, idx) => {
+          const row = document.createElement("tr");
+          const select = el("button", short(candidate.mint, 5), "btn ghost small"); select.type = "button"; select.title = "Open candidate evidence";
+          select.addEventListener("click", () => showCandidate(candidate.id));
+          const nameCell = document.createElement("div"); nameCell.append(select, el("div", candidate.strategy_id + (candidate.episode_kind === "discovery_baseline" ? " · baseline" : ""), "sub"));
+          appendCell(row, nameCell, "mono");
+          appendCell(row, candidate.observation_mode === "forward_live" ? "Forward" : "Historical");
+          appendCell(row, candidate.strategy_signal ? "Signal" : "Discovery");
+          const strictCell = el("span", candidate.strict_entry_eligible_at_anchor ? "Eligible snapshot" : "Blocked / research only", "tag " + (candidate.strict_entry_eligible_at_anchor ? "good" : "warn"));
+          appendCell(row, strictCell);
+          appendCell(row, candidate.anchor_price_sol === null || candidate.anchor_price_sol === undefined ? "awaiting source price" : fmtSolPrice(candidate.anchor_price_sol) + " · " + age(candidate.anchor_at));
+          horizonNames.forEach((minutes) => {
+            const outcome = (candidate.outcomes || []).find((item) => item.horizon_minutes === minutes);
+            if (!outcome) { appendCell(row, "unavailable"); return; }
+            const netAvailable = outcome.estimated_net_return_fraction !== null && outcome.estimated_net_return_fraction !== undefined && Number.isFinite(Number(outcome.estimated_net_return_fraction));
+            const comparable = returnIsComparable(outcome);
+            const label = outcome.status === "observed" ? (netAvailable ? (comparable ? "net est " : "net excluded ") + pct(outcome.estimated_net_return_fraction, 1) : "gross " + pct(outcome.gross_return_fraction, 1) + " · net n/a") : outcome.status;
+            const type = outcome.status === "observed" ? netAvailable && comparable ? outcome.estimated_net_return_fraction > 0 ? "good" : "danger" : "warn" : outcome.status === "unavailable" ? "warn" : "";
+            const mark = renderTag(label, type);
+            mark.title = outcome.status === "observed" ? "Raw gross " + pct(outcome.gross_return_fraction) + "; " + returnIntegrityNote(outcome) + "; observed liquidity " + fmt(outcome.liquidity_sol, 3) + " SOL; estimated fees " + fmt(outcome.estimated_fees_sol, 6) + " SOL; estimated slippage " + fmt(outcome.estimated_slippage_sol, 6) + " SOL; exit " + outcome.exit_feasibility + (outcome.missing_reason ? "; net unavailable: " + outcome.missing_reason : "") + "; sellability not verified." : outcome.missing_reason || "No mark at this horizon.";
+            appendCell(row, mark);
+          });
+          const evidence = el("button", "Risk details", "btn ghost small"); evidence.type = "button"; evidence.addEventListener("click", () => showCandidate(candidate.id));
+          appendCell(row, evidence);
+          body.appendChild(row);
+        });
+        emptyToggle("research-empty", researchCandidates.length > 0);
+        setText("candidate-foot", researchCandidates.length + " " + (researchMode === "forward_live" ? "forward" : "historical") + " episodes loaded");
+      }
+      function renderShortlist(data) {
+        const body = $("shortlist"); body.replaceChildren();
+        const entries = data && Array.isArray(data.entries) ? data.entries : [];
+        const freshCount = Number(data && data.fresh_ranked_episode_count || entries.length);
+        const staleCount = Number(data && data.stale_ranked_episode_count || 0);
+        setText("shortlist-count", fmt(data && data.threshold_candidate_count || 0, 0) + " at threshold");
+        setText("shortlist-note", freshCount + " fresh pre-anchor scores · " + staleCount + " stale excluded · threshold " + fmt(data && data.configured_score_threshold, 0) + " · ranking only, not a profit probability");
+        entries.forEach((candidate) => {
+          const row = document.createElement("tr");
+          const open = el("button", short(candidate.mint, 5), "btn ghost small"); open.type = "button"; open.title = "Inspect persisted candidate evidence";
+          open.addEventListener("click", async () => {
+            let match = researchCandidates.find((item) => item.id === candidate.id);
+            if (!match) {
+              try {
+                const rows = await get("/research/candidates?limit=500&mode=" + researchMode);
+                researchCandidates = rows || [];
+                match = researchCandidates.find((item) => item.id === candidate.id);
+              } catch (error) { toast(error.message, true); return; }
+            }
+            if (match) { showCandidate(match.id); $("research").scrollIntoView({behavior:"smooth",block:"start"}); }
+          });
+          const candidateCell = document.createElement("div");
+          candidateCell.append(open, el("div", candidate.anchor_source || "Anchor source unknown", "sub"));
+          appendCell(row, candidateCell, "mono");
+          const scoreCell = document.createElement("div");
+          scoreCell.append(el("strong", fmt(candidate.opportunity_score, 1) + " / 100"), el("div", "Coverage " + pct(candidate.ranking_confidence, 0), "sub"));
+          scoreCell.appendChild(renderTag(candidate.above_configured_score_threshold ? "score threshold met" : "below configured threshold", candidate.above_configured_score_threshold ? "violet" : "warn"));
+          if (candidate.risk_classification) scoreCell.appendChild(el("div", "Risk " + candidate.risk_classification + (candidate.risk_score === null || candidate.risk_score === undefined ? "" : " · " + fmt(candidate.risk_score, 0)), "sub"));
+          appendCell(row, scoreCell);
+          const outcome = candidate.one_minute_outcome;
+          let outcomeLabel = "waiting for 1m horizon";
+          let outcomeType = "warn";
+          let outcomeTitle = "No in-window one-minute mark is available.";
+          if (outcome) {
+            const netKnown = outcome.estimated_net_return_fraction !== null && outcome.estimated_net_return_fraction !== undefined && Number.isFinite(Number(outcome.estimated_net_return_fraction));
+            const comparable = returnIsComparable(outcome);
+            outcomeLabel = outcome.status === "observed" ? "gross " + pct(outcome.gross_return_fraction, 1) + (netKnown ? " · " + (comparable ? "net estimate " : "net excluded ") + pct(outcome.estimated_net_return_fraction, 1) : " · net unavailable") : outcome.status;
+            outcomeType = netKnown && comparable ? Number(outcome.estimated_net_return_fraction) > 0 ? "good" : "danger" : "warn";
+            outcomeTitle = outcome.missing_reason || ("Mark time " + date(outcome.observed_at) + "; " + returnIntegrityNote(outcome) + "; sellability is not verified.");
+          }
+          const outcomeTag = renderTag(outcomeLabel, outcomeType); outcomeTag.title = outcomeTitle;
+          const outcomeCell = document.createElement("div"); outcomeCell.appendChild(outcomeTag);
+          if (candidate.anchor_stale) outcomeCell.appendChild(el("div", "Anchor stale " + fmt(candidate.anchor_age_seconds, 0) + "s", "sub"));
+          appendCell(row, outcomeCell);
+          const positive = Array.isArray(candidate.ranking_reasons) ? candidate.ranking_reasons.slice(0, 2).join(", ") : "";
+          const warnings = [];
+          if (candidate.strict_blockers && candidate.strict_blockers.length) warnings.push(candidate.strict_blockers[0]);
+          else if (candidate.capability_gaps && candidate.capability_gaps.length) warnings.push(candidate.capability_gaps[0]);
+          else if (candidate.observed_risk_facts && candidate.observed_risk_facts.length) warnings.push(candidate.observed_risk_facts[0]);
+          else if (candidate.missing_evidence && candidate.missing_evidence.length) warnings.push("Missing " + candidate.missing_evidence.slice(0, 2).join(", "));
+          if (String(candidate.anchor_observation_quality || "").includes("legacy")) warnings.push("Legacy anchor raw evidence was not saved; extreme gross moves are unverified.");
+          if (outcome && !returnIsComparable(outcome)) warnings.push(returnIntegrityNote(outcome));
+          if (candidate.anchor_stale) warnings.push("Anchor exceeds the market freshness limit.");
+          const reasonCell = document.createElement("div");
+          reasonCell.append(el("div", positive || "No positive ranking reason was captured at the anchor.", "sub"));
+          reasonCell.append(el("div", warnings[0] || "No strict eligibility is inferred from rank alone.", warnings.length ? "negative sub" : "sub"));
+          appendCell(row, reasonCell);
+          body.appendChild(row);
+        });
+        emptyToggle("shortlist-empty", entries.length > 0);
+        if (!entries.length) setText("shortlist-note", freshCount + " fresh pre-anchor scores · " + staleCount + " stale or future anchors excluded. Historical records remain available in candidate follow-through.");
+      }
+      function renderRankingComparison(data) {
+        const root = $("ranking-comparison"); root.replaceChildren();
+        const horizons = data && Array.isArray(data.horizons) ? data.horizons : [];
+        const thresholdCount = Number(data && data.threshold_episode_count || 0);
+        setText("comparison-state", thresholdCount ? "Exploratory · " + thresholdCount + " ranked" : "No threshold cohort");
+        if (!horizons.length) { root.appendChild(el("div", data && data.dashboard_cache && data.dashboard_cache.status === "warming" ? "Calculating from persisted outcomes; this panel will update automatically." : "No timestamp-valid outcome comparison is available.", "empty")); return; }
+        horizons.forEach((item) => {
+          const baseline = item.scored_baseline || {};
+          const ranked = item.configured_threshold_ranked || {};
+          const row = document.createElement("div"); row.className = "list-item";
+          const delta = item.median_net_difference_vs_scored_baseline;
+          const netText = "net median " + pct(baseline.median_estimated_net_return_fraction) + " vs " + pct(ranked.median_estimated_net_return_fraction);
+          const sampleText = "scored n=" + fmt(baseline.net_estimate_sample_count, 0) + " · threshold n=" + fmt(ranked.net_estimate_sample_count, 0);
+          row.append(el("strong", item.horizon_minutes + "m · " + item.comparison_state.replaceAll("_", " ")));
+          row.appendChild(el("div", sampleText + " · " + netText + (delta === null || delta === undefined ? " · delta withheld" : " · difference " + pct(delta)), "sub"));
+          if (item.score_bands) {
+            const bandText = item.score_bands.map((band) => band.label + " n=" + fmt(band.sample.net_estimate_sample_count, 0) + " net " + pct(band.sample.median_estimated_net_return_fraction)).join(" | ");
+            row.appendChild(el("div", "Score bands: " + bandText, "sub"));
+          }
+          root.appendChild(row);
+        });
+        root.appendChild(el("div", data.interpretation || "Observational only; not a profitability claim.", "footnote"));
+      }
+      function showCandidate(id) {
+        const candidate = researchCandidates.find((item) => item.id === id);
+        const target = $("candidate-detail");
+        target.replaceChildren();
+        if (!candidate) return;
+        target.dataset.id = candidate.id;
+        const heading = el("div", short(candidate.mint, 10) + " · " + candidate.strategy_id + " · " + candidate.observation_mode, "accent");
+        const meta = el("div", "Anchor source: " + (candidate.anchor_source || "not yet observed") + " · price " + fmtSolPrice(candidate.anchor_price_sol) + " · liquidity " + fmt(candidate.anchor_liquidity_sol, 3) + " SOL · state " + candidate.state + " · anchor evidence " + (candidate.anchor_observation_quality || "unknown") + ".", "sub");
+        target.append(heading, meta);
+        const blockersTitle = el("div", "Strict blockers and evidence type", "sub");
+        target.appendChild(blockersTitle);
+        const blockers = Array.isArray(candidate.strict_blockers) ? candidate.strict_blockers : [];
+        blockers.slice(0, 12).forEach((blocker) => target.appendChild(el("div", "• " + blocker)));
+        if (!blockers.length) target.appendChild(el("div", "No blocker was recorded at this research anchor. This record still does not itself create a strict order."));
+        const facts = (candidate.risk_facts || []).map((item) => "Observed adverse: " + item.finding);
+        const gaps = (candidate.capability_gaps || []).map((item) => "Capability gap: " + item.finding);
+        facts.concat(gaps).slice(0, 16).forEach((line) => target.appendChild(el("div", line)));
+        const horizon = Number($("horizon").value);
+        const selected = (candidate.outcomes || []).find((item) => item.horizon_minutes === horizon);
+        if (selected) {
+          const comparable = returnIsComparable(selected);
+          const netText = selected.estimated_net_return_fraction === null || selected.estimated_net_return_fraction === undefined ? "net unavailable" : (comparable ? "estimated net " : "net excluded from comparisons ") + pct(selected.estimated_net_return_fraction);
+          target.appendChild(el("div", horizon + "m outcome: " + selected.status + " · raw gross " + pct(selected.gross_return_fraction) + " · " + netText + " · return integrity " + returnIntegrity(selected) + " (" + returnIntegrityNote(selected) + ") · anchor price evidence " + (selected.evidence && selected.evidence.anchor_price_quality || "unknown") + " · mark price evidence " + (selected.evidence && selected.evidence.mark_price_quality || "unknown") + " · observed liquidity " + fmt(selected.liquidity_sol, 3) + " SOL · sampled drawdown " + pct(selected.max_drawdown_fraction) + " · fees " + fmt(selected.estimated_fees_sol, 7) + " SOL · slippage " + fmt(selected.estimated_slippage_sol, 7) + " SOL · impact screen " + fmt(selected.estimated_price_impact_bps, 1) + " bps · exit " + selected.exit_feasibility + " · sellability verified " + String(selected.executable_sellability_verified) + ".", "sub"));
+          if (selected.missing_reason) target.appendChild(el("div", "Unavailable reason: " + selected.missing_reason, "sub"));
+        }
+        const details = document.createElement("details");
+        const summary = el("summary", "Stored anchor features (source time only)");
+        const content = el("pre", JSON.stringify(candidate.features || {}, null, 2), "json");
+        details.append(summary, content);
+        target.appendChild(details);
+      }
+      function renderBlockers(data) {
+        const root = $("blockers"); root.replaceChildren();
+        const categoryRows = data && Array.isArray(data.blockers) ? data.blockers : [];
+        const categories = categoryRows.reduce((counts, item) => {
+          counts[item.category] = (counts[item.category] || 0) + Number(item.count || 0);
+          return counts;
+        }, {});
+        const labels = {
+          observed_adverse: "Observed adverse evidence",
+          observed_entry_condition: "Observed eligibility condition",
+          provider_failure: "Provider failure",
+          capability_gap: "Provider capability gap",
+          missing_or_unverified_evidence: "Missing / unverified evidence"
+        };
+        Object.keys(labels).forEach((key) => {
+          const row = el("div", null, "list-item");
+          row.append(el("strong", labels[key]), document.createTextNode(" "), renderTag(fmt(categories[key] || 0, 0), key === "observed_adverse" ? "danger" : key === "capability_gap" ? "violet" : "warn"));
+          root.appendChild(row);
+        });
+        categoryRows.slice(0, 8).forEach((item) => {
+          const row = el("div", null, "list-item");
+          row.append(el("strong", item.reason || "Unclassified blocker"), document.createTextNode(" "), renderTag(fmt(item.count, 0) + " occurrences", item.category === "observed_adverse" ? "danger" : "warn"));
+          row.appendChild(el("div", item.interpretation || "", "sub"));
+          root.appendChild(row);
+        });
+        if (!root.children.length) root.appendChild(el("div", "No blocker audit rows are persisted yet.", "empty"));
+      }
+      function renderCorrelations(data) {
+        const root = $("correlations"); root.replaceChildren();
+        const selected = (data && data.results || []).find((item) => item.horizon_minutes === Number($("correlation-horizon").value));
+        if (!selected || !selected.top_associations || !selected.top_associations.length) {
+          const warming = data && data.dashboard_cache && data.dashboard_cache.status === "warming";
+          root.appendChild(el("div", warming ? "Calculating from persisted point-in-time observations; this panel will update automatically." : data && data.sample_count ? "No comparable feature values were captured for this horizon." : "Insufficient outcome sample at this horizon.", "empty"));
+          return;
+        }
+        selected.top_associations.forEach((item) => {
+          const row = el("div", null, "list-item");
+          row.append(el("strong", item.feature), document.createTextNode(" "), renderTag(item.spearman_rho === null ? "unknown" : "ρ " + fmt(item.spearman_rho, 3), item.evidence_state === "exploratory_only" ? "violet" : "warn"));
+          row.appendChild(el("div", fmt(item.sample_count, 0) + " paired observations · " + item.evidence_state, "sub"));
+          root.appendChild(row);
+        });
+        root.appendChild(el("div", data.interpretation || "Exploratory association; no causal inference.", "footnote"));
+      }
+      function renderStrategyComparison(data) {
+        const root = $("strategy-comparison"); root.replaceChildren();
+        const entries = Object.entries(data && data.strategies || {});
+        const minutes = Number($("horizon").value);
+        setText("strategy-comparison-state", data && data.status || "unavailable");
+        if (!entries.length) {
+          root.appendChild(el("div", data && data.dashboard_cache && data.dashboard_cache.status === "warming" ? "Calculating strategy cohorts from persisted outcomes; this panel will update automatically." : "No persisted strategy evaluations exist for this dataset yet.", "empty"));
+          return;
+        }
+        entries.sort((a, b) => a[0].localeCompare(b[0])).forEach(([strategy, item]) => {
+          const row = el("div", null, "list-item");
+          const horizon = (item.horizons || []).find((entry) => entry.horizon_minutes === minutes);
+          row.append(el("strong", strategy), document.createTextNode(" "), renderTag(item.first_signal_episode_count + " signals", item.first_signal_episode_count ? "violet" : "warn"));
+          row.appendChild(el("div", fmt(item.evaluation_episode_count, 0) + " evaluations · " + fmt(item.first_signal_episode_count, 0) + " first signals · " + (horizon && horizon.comparison_state || "no horizon"), "sub"));
+          if (horizon) {
+            const groups = [
+              ["Signal", horizon.strategy_signal],
+              ["Matched discovery", horizon.matched_discovery_baseline],
+              ["Seeded random", horizon.randomized_discovery_entry],
+              ["No trade", horizon.no_trade]
+            ];
+            row.appendChild(el("div", groups.map(([label, sample]) => label + ": " + (sample && sample.net_estimate_sample_count ? pct(sample.median_estimated_net_return_fraction) + " net median (n=" + fmt(sample.net_estimate_sample_count, 0) + ")" : "unavailable (n=0)")).join(" · "), "sub"));
+            if (horizon.median_net_difference_vs_matched_discovery !== null) row.appendChild(el("div", "Signal minus matched discovery: " + pct(horizon.median_net_difference_vs_matched_discovery), "footnote"));
+          }
+          root.appendChild(row);
+        });
+        root.appendChild(el("div", data && data.interpretation || "Exploratory comparison only; no sellability proof or profitability claim.", "footnote"));
+      }
+      function renderStrategyDiagnostics(data) {
+        const root = $("strategy-diagnostics"); root.replaceChildren();
+        const diagnostics = data && data.diagnostics || {};
+        const strategies = Object.entries(diagnostics);
+        setText("strategy-diagnostic-sample", fmt(data && data.evaluated_token_count || 0, 0) + " tokens");
+        if (!strategies.length) {
+          root.appendChild(el("div", "No persisted strategy evaluations are available.", "empty"));
+          return;
+        }
+        strategies.sort((a, b) => a[0].localeCompare(b[0])).forEach(([name, item]) => {
+          const row = el("div", null, "list-item");
+          row.append(el("strong", name), document.createTextNode(" "), renderTag(fmt(item.signal_count, 0) + " signals", item.signal_count ? "violet" : "warn"));
+          row.appendChild(el("div", fmt(item.evaluable_count, 0) + " fully evaluable · " + fmt(item.partial_count, 0) + " partial · " + fmt(item.unavailable_count, 0) + " unavailable · " + fmt(item.legacy_unclassified_count, 0) + " legacy", "sub"));
+          const conditions = Object.entries(item.conditions || {}).sort((a, b) => {
+            const unresolved = (entry) => Number(entry[1].unavailable || 0) + Number(entry[1].failed || 0);
+            return unresolved(b) - unresolved(a);
+          }).slice(0, 4);
+          if (conditions.length) row.appendChild(el("div", conditions.map(([key, counts]) => key + ": " + fmt(counts.failed, 0) + " failed / " + fmt(counts.unavailable, 0) + " missing").join(" · "), "sub"));
+          root.appendChild(row);
+        });
+        root.appendChild(el("div", data && data.diagnostic_basis || "Observed failures and unavailable features are distinct.", "footnote"));
+      }
+      function renderWalkForwardThresholds(data) {
+        const root = $("walk-forward-thresholds"); root.replaceChildren();
+        if (!data || data.status === "warming") {
+          setText("threshold-study-state", "warming");
+          root.appendChild(el("div", "Calculating only timestamp-valid outcomes with cross-checked prices and in-domain modeled costs.", "empty"));
+          return;
+        }
+        setText("threshold-study-state", fmt(data.eligible_price_and_cost_comparable_records || 0, 0) + " valid records");
+        const features = Object.entries(data.features || {});
+        if (!features.length) {
+          root.appendChild(el("div", "No threshold-study features are available yet.", "empty"));
+          return;
+        }
+        features.forEach(([feature, result]) => {
+          const row = el("div", null, "list-item");
+          row.append(el("strong", feature), document.createTextNode(" "), renderTag((result.status || "unavailable").replaceAll("_", " "), result.status === "out_of_sample_descriptive" ? "violet" : "warn"));
+          if (result.selected_threshold_from_training_only !== undefined) {
+            const train = result.training_selection || {}; const oos = result.oos_selected || {}; const base = result.oos_unfiltered_feature_baseline || {};
+            row.appendChild(el("div", "Training-selected " + result.direction.replaceAll("_", " ") + " " + result.selected_threshold_from_training_only + " · train n=" + fmt(train.sample_count, 0) + " median net estimate " + pct(train.median_net) + " · OOS n=" + fmt(oos.sample_count, 0) + " median " + pct(oos.median_net) + " (unfiltered OOS " + fmt(base.sample_count, 0) + " / " + pct(base.median_net) + ")", "sub"));
+          } else {
+            row.appendChild(el("div", "Training features n=" + fmt(result.train_available, 0) + " · untouched OOS features n=" + fmt(result.oos_available, 0) + " · minimum samples were not met.", "sub"));
+          }
+          root.appendChild(row);
+        });
+        root.appendChild(el("div", (data.interpretation || "Exploratory only.") + " Runtime thresholds changed: " + String(data.thresholds_changed === true) + ".", "footnote"));
+      }
+      function renderMissedOpportunities(data) {
+        const root = $("missed-opportunities"); root.replaceChildren();
+        const entries = data && data.entries || [];
+        setText("missed-opportunity-count", fmt(data && data.count || 0, 0) + " integrity-checked marks");
+        if (!entries.length) {
+          root.appendChild(el("div", data && data.dashboard_cache && data.dashboard_cache.status === "warming" ? "Checking completed 60-minute marks from the persisted research window." : data && data.observed_outcome_count_in_universe ? "No comparable 60-minute discovery mark reached the configured 2× threshold in this dataset." : "No completed, integrity-checked 60-minute discovery outcomes are available yet.", "empty"));
+          root.appendChild(el("div", data && data.interpretation || "Retrospective marks are not executable trades.", "footnote"));
+          return;
+        }
+        entries.forEach((item) => {
+          const row = el("div", null, "list-item");
+          row.append(el("strong", short(item.mint, 14)), document.createTextNode(" "), renderTag("RETROSPECTIVE MARK ONLY", "warn"));
+          row.appendChild(el("div", "60m gross mark " + pct(item.gross_return_fraction) + " · estimated net " + (item.estimated_net_return_fraction === null ? "unavailable" : pct(item.estimated_net_return_fraction)) + " · max drawdown " + (item.max_drawdown_fraction === null ? "unknown" : pct(item.max_drawdown_fraction)), "sub"));
+          row.appendChild(el("div", "Anchor rank " + (item.opportunity_score_at_anchor === null ? "unknown" : fmt(item.opportunity_score_at_anchor, 1) + "/100") + " · sellability verified=" + Boolean(item.sellability_verified), "sub"));
+          const why = [...(item.strict_blockers_at_anchor || []), ...(item.missing_evidence_at_anchor || [])].slice(0, 4);
+          row.appendChild(el("div", why.length ? "At-anchor blockers / missing evidence: " + why.join("; ") : "No blocker detail persisted for this baseline.", "footnote"));
+          row.appendChild(el("div", "Observed " + date(item.observed_at) + " · " + (item.return_integrity_status || "integrity status unavailable"), "sub"));
+          root.appendChild(row);
+        });
+        root.appendChild(el("div", data && data.interpretation || "Retrospective marks do not prove that a position could have been entered or exited.", "footnote"));
+      }
+      function renderResearchPortfolios(data) {
+        const root = $("research-portfolios"); root.replaceChildren();
+        const portfolios = data && data.portfolios || [];
+        if (!portfolios.length) {
+          root.appendChild(el("div", "Research books are not initialized by this server instance.", "empty"));
+          return;
+        }
+        portfolios.forEach((book) => {
+          const card = el("div", null, "panel");
+          card.appendChild(el("div", "Book " + book.portfolio_id + (book.primary_reference ? " · primary 1 SOL reference" : ""), "panel-title"));
+          [
+            ["Virtual equity", book.equity_sol === null ? "unknown" : fmt(book.equity_sol, 6) + " SOL"],
+            ["Available", fmt(book.available_balance_sol, 6) + " SOL"],
+            ["Reserved exposure", fmt(book.reserved_balance_sol, 6) + " SOL"],
+            ["Realized P/L", fmt(book.realized_pnl_sol, 6) + " SOL"],
+            ["Unrealized P/L", book.unrealized_pnl_sol === null ? "unknown" : fmt(book.unrealized_pnl_sol, 6) + " SOL"],
+            ["Open positions", fmt(book.open_positions, 0)],
+            ["Closed hypothetical positions", fmt(book.closed_positions, 0)]
+          ].forEach(([label, value]) => card.appendChild(el("div", label + " · " + value, "list-item")));
+          const strategies = Object.entries(book.strategy_performance || {}).sort((a, b) => a[0].localeCompare(b[0]));
+          if (strategies.length) {
+            card.appendChild(el("div", "Closed performance by strategy", "metric-label"));
+            strategies.forEach(([strategy, performance]) => card.appendChild(el("div", strategy + " · " + fmt(performance.closed_positions, 0) + " closed · " + fmt(performance.wins, 0) + " wins · " + fmt(performance.realized_pnl_sol, 6) + " SOL realized", "list-item")));
+          }
+          const positions = book.positions || [];
+          if (positions.length) {
+            card.appendChild(el("div", "Open hypothetical positions", "metric-label"));
+            positions.forEach((position) => {
+              const mark = position.mark_stale
+                ? "STALE · last observed " + (position.last_observed_mark_liquidation_value_sol === null ? "unavailable" : fmt(position.last_observed_mark_liquidation_value_sol, 6) + " SOL")
+                : fmt(position.mark_liquidation_value_sol, 6) + " SOL liquidation estimate";
+              const age = position.mark_age_seconds === null ? "age unknown" : fmt(position.mark_age_seconds, 0) + "s old";
+              card.appendChild(el(position.strategy_id + " · " + short(position.mint, 16) + " · " + mark + " · " + age + " · liquidity " + (position.last_liquidity_sol === null ? "unknown" : fmt(position.last_liquidity_sol, 3) + " SOL") + " · sellability unverified", "list-item"));
+            });
+          }
+          card.appendChild(el("div", "Sellability is not verified. Synthetic test trades are not included.", "footnote"));
+          root.appendChild(card);
+        });
+        root.appendChild(el("div", data.interpretation || "No real funds are accessed.", "footnote"));
+      }
+      function renderResearch(summary, blockerData, corr, candidates, strictPerformance, shortlist, rankingComparison, strategyComparison, missedOpportunities) {
+        const shadow = summary.shadow_research || {};
+        const strict = summary.strict_paper || {};
+        const overall = strict.overall || {};
+        setText("candidates-evaluated", fmt(shadow.unique_mints, 0));
+        setText("strict-eligible", fmt((shadow.strategies && Object.values(shadow.strategies).reduce((sum, item) => sum + (item.strict_entry_eligible_at_anchor || 0), 0)) || 0, 0));
+        const forwardMarks = [1, 5, 15, 30, 60].reduce((sum, minutes) => {
+          const result = (shadow.horizons || {})["forward_live_" + minutes + "m"];
+          return sum + Number(result && result.sample_count || 0);
+        }, 0);
+        setText("shadow-observations", fmt(forwardMarks, 0));
+        setText("shadow-missed", fmt(shadow.forward_unavailable_horizon_count, 0));
+        setText("shadow-foot", fmt(shadow.forward_live_episodes, 0) + " forward · " + fmt(shadow.historical_replay_episodes, 0) + " historical episodes; separate");
+        setText("strict-trades", fmt(overall.closed_trades, 0) + " closed");
+        setText("strict-result", "Net realized " + fmt(overall.net_realized_pnl_sol, 6) + " SOL · strict paper ledger only");
+        setText("strict-sample", fmt(overall.closed_trades, 0));
+        setText("strict-contract", summary.capability_audit && summary.capability_audit.strict_entry_possible_with_current_sources === false ? "Incomplete" : "Unverified");
+        setText("strict-contract-note", summary.capability_audit && summary.capability_audit.explanation || "Mandatory provider capability review.");
+        const modeKey = researchMode === "forward_live" ? "forward_live" : "historical_replay";
+        const horizon = Number($("horizon").value);
+        const h = shadow.horizons && shadow.horizons[modeKey + "_" + horizon + "m"];
+        setText("shadow-sample", h ? fmt(h.sample_count, 0) + " gross marks" : "unknown");
+        setText("shadow-result", h && h.sample_count ? "Comparable gross median " + pct(h.median_gross_return_fraction) + " (n=" + fmt(h.gross_return_sample_count, 0) + ") · comparable net median " + pct(h.median_estimated_net_return_fraction) + " (n=" + fmt(h.net_estimate_sample_count, 0) + ") · " + fmt(h.return_integrity_excluded_count, 0) + " marks excluded (timestamp conflicts " + fmt(h.timestamp_conflict_count, 0) + ", >100× unverified " + fmt(h.unverified_100x_gross_count, 0) + ") · cost sample n=" + fmt(h.cost_estimate_sample_count, 0) + ", median fees " + fmt(h.median_estimated_fees_sol, 6) + " SOL, median slippage " + fmt(h.median_estimated_slippage_sol, 6) + " SOL · " + fmt(h.net_cost_model_unavailable_count, 0) + " net unavailable by cost model; raw observations retained" : "No completed sample for selected mode and horizon.");
+        renderCandidates(candidates);
+        renderShortlist(shortlist);
+        renderRankingComparison(rankingComparison);
+        renderStrategyComparison(strategyComparison);
+        renderWalkForwardThresholds(currentData.thresholdStudy);
+        renderMissedOpportunities(missedOpportunities);
+        renderBlockers(blockerData);
+        renderCorrelations(corr);
+        const cacheStatus = summary.dashboard_cache && summary.dashboard_cache.status;
+        setText("candidate-foot", cacheStatus === "warming" ? "Research analytics are calculating from persisted history; live discovery remains independent." : fmt(shadow.unique_mints, 0) + " unique mints across persisted research episodes" + (summary.dashboard_cache && Number.isFinite(Number(summary.dashboard_cache.age_seconds)) ? " · analysis refreshed " + fmt(summary.dashboard_cache.age_seconds, 0) + "s ago" : ""));
+      }
+      function renderWallets(wallets, monitor) {
+        const body = $("wallet-list"); body.replaceChildren();
+        (wallets || []).forEach((wallet) => {
+          const row = document.createElement("tr");
+          appendCell(row, wallet.address, "mono");
+          appendCell(row, wallet.realized_pnl_sol_estimate_pre_unknown_costs === null ? "unknown" : fmt(wallet.realized_pnl_sol_estimate_pre_unknown_costs, 5) + " SOL");
+          appendCell(row, wallet.win_rate === null ? "unknown" : pct(wallet.win_rate));
+          appendCell(row, fmt(wallet.trades_observed, 0));
+          appendCell(row, fmt(wallet.public_rpc_activity_count, 0));
+          const buttons = el("div", null, "btn-row");
+          const holdings = el("button", "Holdings", "btn ghost small"); holdings.type = "button";
+          holdings.addEventListener("click", async () => {
+            holdings.disabled = true;
+            try {
+              const data = await get("/wallets/" + encodeURIComponent(wallet.address) + "/assets");
+              $("developer-result").textContent = "Indexed holdings for " + data.owner + " · " + (data.source || "unknown source") + " · observed " + date(data.observed_at) + " · complete " + String(data.complete);
+              $("developer-json").hidden = false; $("developer-json").textContent = JSON.stringify(data.assets || [], null, 2);
+            } catch (error) { toast(error.message, true); }
+            finally { holdings.disabled = false; }
+          });
+          const remove = el("button", "Remove", "btn danger small"); remove.type = "button";
+          remove.addEventListener("click", async () => {
+            if (!window.confirm("Stop monitoring this public address? Stored history will be retained.")) return;
+            remove.disabled = true;
+            try { await del("/wallets/" + encodeURIComponent(wallet.address)); toast("Wallet monitoring removed; history retained."); await refresh(); }
+            catch (error) { toast(error.message, true); remove.disabled = false; }
+          });
+          buttons.append(holdings, remove);
+          appendCell(row, buttons);
+          body.appendChild(row);
+        });
+        setText("wallet-count", (wallets || []).length + " watched");
+        emptyToggle("wallet-empty", !!(wallets || []).length);
+        if (!(wallets || []).length) setText("wallet-message", "No public wallet is currently on the local watchlist.");
+        else setText("wallet-message", "Monitor " + (monitor && monitor.healthy === true ? "healthy" : monitor && monitor.last_error_type ? "degraded" : "waiting for observations") + " · transaction history and P/L are not assumed complete.");
+      }
+      function renderPositions(positions) {
+        const rows = positions || [];
+        const body = $("positions"); body.replaceChildren();
+        rows.slice(0, 60).forEach((position) => {
+          const tr = document.createElement("tr");
+          appendCell(tr, short(position.mint, 7), "mono");
+          appendCell(tr, position.strategy_id || "unknown");
+          appendCell(tr, position.state || "unknown");
+          appendCell(tr, fmt(position.entry_cost_sol, 6));
+          appendCell(tr, fmt(position.realized_pnl_sol, 6), Number(position.realized_pnl_sol) > 0 ? "positive" : Number(position.realized_pnl_sol) < 0 ? "negative" : "");
+          appendCell(tr, fmt(position.unrealized_pnl_sol, 6), Number(position.unrealized_pnl_sol) > 0 ? "positive" : Number(position.unrealized_pnl_sol) < 0 ? "negative" : "");
+          body.appendChild(tr);
+        });
+        setText("position-count", rows.length + " records");
+        setText("open-count", rows.filter((position) => position.state === "open").length + " open simulated positions");
+        emptyToggle("positions-empty", rows.length > 0);
+      }
+      function renderPerformance(data, history, backtest) {
+        const overall = data.overall || {};
+        const root = $("performance-summary"); root.replaceChildren();
+        [
+          ["Closed paper trades", fmt(overall.closed_trades, 0)],
+          ["Win rate", pct(overall.win_rate)],
+          ["Profit factor", fmt(overall.profit_factor, 3)],
+          ["Expectancy", fmt(overall.expectancy_sol_per_closed_trade, 7) + " SOL"],
+          ["Maximum realized drawdown", fmt(overall.maximum_realized_drawdown_sol, 6) + " SOL"],
+          ["Fees/costs on failed orders", fmt(overall.modeled_failed_transaction_costs_sol, 7) + " SOL"]
+        ].forEach((item) => {
+          const row = el("div", null, "list-item"); row.append(el("strong", item[0]), document.createTextNode(" "), renderTag(item[1], "violet")); root.appendChild(row);
+        });
+        const replay = $("backtest-summary"); replay.replaceChildren();
+        replay.appendChild(el("div", backtest.dashboard_cache && backtest.dashboard_cache.status === "warming" ? "Historical replay is recalculating from persisted observations; this panel will update automatically." : "Stored observations: " + fmt(backtest.observations, 0) + " · " + (backtest.sample_status || "unknown") + (backtest.truncated ? " · record cap reached" : ""), "list-item"));
+        Object.keys(backtest.strategies || {}).forEach((strategy) => {
+          const report = backtest.strategies[strategy]; const sample = report.walk_forward && report.walk_forward.out_of_sample || {};
+          const row = el("div", null, "list-item"); row.append(el("strong", strategy), document.createTextNode(" "), renderTag(sample.status || "unverified", sample.status === "sufficient" ? "good" : "warn"));
+          row.appendChild(el("div", fmt(sample.observations, 0) + " observations · " + fmt(sample.closed_trades, 0) + " closed · net " + fmt(sample.net_realized_pnl_sol, 6) + " SOL", "sub")); replay.appendChild(row);
+        });
+        renderEquityChart(history);
+      }
+      function renderKillList(rows) {
+        const body = $("kill-list-rows"); body.replaceChildren();
+        (rows || []).forEach((item) => {
+          const row = document.createElement("tr");
+          appendCell(row, item.entity_type + " · " + short(item.entity_value, 6), "mono");
+          appendCell(row, item.reason || "unknown");
+          appendCell(row, pct(item.confidence));
+          appendCell(row, renderTag(item.review_status || "unknown", item.review_status === "confirmed" ? "danger" : item.review_status === "false_positive" ? "good" : "warn"));
+          appendCell(row, item.source || "unknown");
+          appendCell(row, date(item.detected_at || item.created_at));
+          body.appendChild(row);
+        });
+        setText("kill-summary", (rows || []).length + " evidence records");
+        emptyToggle("kill-empty", !!(rows || []).length);
+      }
+      async function inspectToken(mint) {
+        if (!controlToken || !mint) return;
+        setConnection("Loading token observations…", false);
+        try {
+          const detail = await get("/tokens/" + encodeURIComponent(mint));
+          const token = detail.token || {};
+          $("developer-address").value = token.creator || "";
+          if (token.creator) {
+            $("developer-address").dispatchEvent(new Event("change"));
+            analyzeDeveloper(token.creator);
+          }
+          const riskButton = el("button", "Run read-only risk analysis", "btn secondary small"); riskButton.type = "button";
+          riskButton.addEventListener("click", async () => {
+            riskButton.disabled = true;
+            try { const risk = await post("/tokens/" + encodeURIComponent(mint) + "/analyze-risk"); toast("Risk analysis completed from current configured evidence."); $("candidate-detail").replaceChildren(el("pre", JSON.stringify(risk, null, 2), "json")); }
+            catch (error) { toast(error.message, true); }
+            finally { riskButton.disabled = false; }
+          });
+          const result = await get("/tokens/" + encodeURIComponent(mint) + "/observations?limit=25");
+          const windows = await get("/tokens/" + encodeURIComponent(mint) + "/market-windows?hours=24");
+          const panel = $("candidate-detail"); panel.replaceChildren();
+          panel.appendChild(el("div", (token.name || "Unknown token") + " · " + (token.symbol || "—") + " · " + mint, "accent"));
+          panel.appendChild(el("div", "Creator " + (token.creator || "unavailable") + " · market data " + (detail.market_data && detail.market_data.source || "unavailable") + " · observation " + date(detail.market_data && detail.market_data.observed_at), "sub"));
+          panel.appendChild(riskButton);
+          const chart = el("div", null, "details");
+          renderTokenMarketChart(chart, result);
+          panel.appendChild(chart);
+          panel.appendChild(el("pre", JSON.stringify({latest_observation: detail.latest_observation, observations: result, market_windows: windows}, null, 2), "json"));
+          setConnection("Token details loaded.", false);
+          document.querySelector("#research").scrollIntoView({behavior:"smooth",block:"start"});
+        } catch (error) { setConnection(error.message, true); }
+      }
+      async function analyzeDeveloper(address) {
+        if (!controlToken || !address) return;
+        try {
+          const data = await get("/developers/" + encodeURIComponent(address));
+          $("developer-result").textContent = "Creator " + address + " · " + fmt(data.launch_count, 0) + " observed launches · reputation " + (data.reputation && data.reputation.label || "unverified") + " · evidence-backed history only.";
+          $("developer-json").hidden = false; $("developer-json").textContent = JSON.stringify(data, null, 2);
+        } catch (error) { $("developer-result").textContent = String(error.message || error); }
+      }
+      async function safeFetch(path, fallback, errors) {
+        try { return await get(path); }
+        catch (error) { errors.push(path + " — " + error.message); return fallback; }
+      }
+      async function acquireDashboardSlot() {
+        if (dashboardRequestsActive < 6) { dashboardRequestsActive += 1; return; }
+        await new Promise((resolve) => dashboardRequestQueue.push(resolve));
+      }
+      function releaseDashboardSlot() {
+        const next = dashboardRequestQueue.shift();
+        if (next) next(); else dashboardRequestsActive -= 1;
+      }
+      async function boundedSafeFetch(path, fallback, errors) {
+        await acquireDashboardSlot();
+        try { return await safeFetch(path, fallback, errors); }
+        finally { releaseDashboardSlot(); }
+      }
+      async function refresh() {
+        if (!controlToken) { setConnection("Enter the local API control token to connect.", true); return; }
+        if (refreshInFlight) return;
+        refreshInFlight = true;
+        $("refresh-all").disabled = true;
+        const errors = [];
+        const fetch = (path, fallback) => boundedSafeFetch(path, fallback, errors);
+        const panels = [
+          (async () => {
+            const ml = await fetch("/research/ml", {});
+            const p = ml.panels || {};
+            setText("ml-edge", p.edge || "Experiment results unavailable.");
+            setText("ml-details", [p.datasets,p.training,p.models].filter(Boolean).join("\n\n"));
+          })(),
+          (async () => {
+            const [status, providers, setup, configuration, readiness] = await Promise.all([
+              fetch("/status", {}),
+              fetch("/providers/health", {providers:[],rpc:{providers:[]}}),
+              fetch("/configuration/setup", {credentials:{}}),
+              fetch("/configuration", {mode:{},data_sources:{}}),
+              fetch("/readiness", {overall:"INSUFFICIENT EVIDENCE",items:[]})
+            ]);
+            Object.assign(currentData, {status,providers,setup,configuration,readiness});
+            const telegramPreferences = configuration.telegram_notifications || {};
+            if (document.activeElement !== $("telegram-categories")) $("telegram-categories").value = telegramPreferences.categories || "*";
+            if (document.activeElement !== $("telegram-quiet-hours")) $("telegram-quiet-hours").value = telegramPreferences.quiet_hours || "";
+            renderHealth(status, providers, configuration); renderReadiness(readiness); renderProviders(providers, setup);
+            $("paper-state").textContent = status.killed ? "Emergency stopped" : status.paused ? "Paused" : "Paper evaluation active";
+            $("paper-state").className = "tag " + (status.killed ? "danger" : status.paused ? "warn" : "good");
+            $("paper-strategy").value = configuration.mode && configuration.mode.selected_paper_strategy || status.paper_entry_strategy || "disabled";
+            const currentStrategy = configuration.mode && configuration.mode.selected_paper_strategy || status.paper_entry_strategy;
+            setText("strategy-message", "Selected strategy: " + (currentStrategy || "unknown") + " · last event " + date(status.crawler_last_persisted_token_event_at));
+            renderSetup(setup, configuration);
+          })(),
+          (async () => {
+            const [tokens, opportunities, events, strategies] = await Promise.all([
+              fetch("/tokens?limit=80&compact=true", []),
+              fetch("/opportunities?limit=80&compact=true", []),
+              fetch("/events?limit=30", []),
+              fetch("/strategies?limit=80&compact=true", {latest_token_evaluations:[],strategy_ids:[]})
+            ]);
+            Object.assign(currentData, {tokens,opportunities,events,strategies});
+            renderTokenTables(tokens, opportunities); renderEvents(events); renderStrategyDiagnostics(strategies);
+          })(),
+          (async () => {
+            const [portfolio, perf, history, positions, wallets, killList, researchPortfolios, backtest] = await Promise.all([
+              fetch("/portfolio", {}),
+              fetch("/performance", {overall:{}}),
+              fetch("/performance/history", {points:[]}),
+              fetch("/positions", []),
+              fetch("/wallets", []),
+              fetch("/kill-list", []),
+              fetch("/research/portfolios", {portfolios:[]}),
+              fetch("/backtest?hours=168", {observations:0,strategies:{}})
+            ]);
+            Object.assign(currentData, {portfolio,perf,history,positions,wallets,killList,researchPortfolios,backtest});
+            renderPositions(positions); renderWallets(wallets, (currentData.status || {}).public_wallet_monitor);
+            renderKillList(killList); renderPerformance(perf, history, backtest); renderResearchPortfolios(researchPortfolios);
+            setText("equity", portfolio.estimated_equity_sol === undefined ? "unknown" : fmt(portfolio.estimated_equity_sol, 6));
+            setText("realized", fmt(portfolio.realized_pnl_sol, 6) + " SOL");
+            $("realized").className = "metric-value " + (Number(portfolio.realized_pnl_sol) > 0 ? "positive" : Number(portfolio.realized_pnl_sol) < 0 ? "negative" : "");
+            setText("unrealized", fmt(portfolio.unrealized_pnl_sol, 6) + " SOL");
+            $("unrealized").className = "metric-value " + (Number(portfolio.unrealized_pnl_sol) > 0 ? "positive" : Number(portfolio.unrealized_pnl_sol) < 0 ? "negative" : "");
+            setText("exposure", fmt(portfolio.open_exposure_sol, 6) + " SOL");
+            $("equity-note").textContent = "Reference " + fmt(portfolio.reference_sol, 4) + " SOL · live wallet balance not used";
+          })(),
+          (async () => {
+            const [research, blockers, candidates, correlations, shortlist, rankingComparison, strategyComparison, missedOpportunities, thresholdStudy] = await Promise.all([
+              fetch("/research/summary", {shadow_research:{},strict_paper:{overall:{}},capability_audit:{}}),
+              fetch("/research/blockers", {}),
+              fetch("/research/candidates?limit=120&mode=" + researchMode, []),
+              fetch("/research/correlations?mode=" + researchMode, {results:[]}),
+              fetch("/research/shortlist?limit=20&mode=" + researchMode, {entries:[],threshold_candidate_count:0}),
+              fetch("/research/ranking-comparison?mode=" + researchMode, {horizons:[]}),
+              fetch("/research/strategy-comparison?mode=" + researchMode, {strategies:{}}),
+              fetch("/research/missed-opportunities?mode=" + researchMode + "&horizon_minutes=60&limit=20", {entries:[],count:0}),
+              fetch("/research/walk-forward-thresholds?mode=" + researchMode, {status:"warming",features:{}})
+            ]);
+            Object.assign(currentData, {research,blockers,candidates,correlations,shortlist,rankingComparison,strategyComparison,missedOpportunities,thresholdStudy});
+            renderResearch(research, blockers, correlations, candidates, currentData.perf, shortlist, rankingComparison, strategyComparison, missedOpportunities);
+          })()
+        ];
+        try {
+          const panelResults = await Promise.allSettled(panels);
+          panelResults.forEach((result, index) => {
+            if (result.status === "rejected") errors.push("Dashboard panel " + (index + 1) + " — " + String(result.reason && result.reason.message || result.reason).slice(0, 180));
+          });
+          setText("updated-at", "Updated " + new Date().toLocaleTimeString());
+          if (errors.length) {
+            const authFailure = errors.find((item) => item.includes("HTTP 401"));
+            setConnection(authFailure ? "Authentication was rejected. Verify the token for this local service; it is not saved by this page." : "Connected with " + errors.length + " incomplete endpoint(s): " + errors.slice(0, 2).join(" | "), true);
+          } else setConnection("Authenticated · local services responding.", false);
+          const warming = [currentData.research, currentData.correlations, currentData.rankingComparison, currentData.strategyComparison, currentData.missedOpportunities].some((item) => item && item.dashboard_cache && item.dashboard_cache.status === "warming");
+          if (warming) window.setTimeout(() => { if (controlToken && !document.hidden) refresh(); }, 5000);
+        } finally {
+          $("refresh-all").disabled = false;
+          refreshInFlight = false;
+        }
+      }
+      function renderSetup(setup, configuration) {
+        const creds = setup.credentials || {};
+        $("public-rpc-fallback").checked = !!(setup.rpc && setup.rpc.public_fallback_enabled);
+        $("setup-summary").textContent = "Helius " + (creds.helius_api_key_configured ? "configured" : "not configured") + " · Telegram bot " + (creds.telegram_bot_token_configured ? "configured" : "not configured") + " · recipient " + (creds.telegram_chat_ids_configured ? "configured" : "not configured") + " · admin allowlist " + (creds.telegram_admin_user_ids_configured ? "configured" : "not configured") + " · " + ((setup.environment_overrides || []).length ? "environment overrides: " + setup.environment_overrides.join(", ") : "no process environment overrides reported") + ". " + (setup.restart_required ? "Restart required to reload providers." : "Changes persist in the local environment file.");
+        $("configuration-json").hidden = false;
+        $("configuration-json").textContent = JSON.stringify(configuration, null, 2);
+      }
+      $("connect").addEventListener("click", () => { controlToken = $("control-token").value.trim(); refresh(); });
+      $("control-token").addEventListener("keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); $("connect").click(); } });
+      $("top-refresh").addEventListener("click", refresh);
+      $("refresh-all").addEventListener("click", refresh);
+      $("provider-refresh").addEventListener("click", refresh);
+      $("market-refresh").addEventListener("click", async () => {
+        if (!controlToken) return setConnection("Connect first.", true);
+        const button = $("market-refresh"); button.disabled = true;
+        try { const result = await post("/market/enrich", {}, 30000); toast("Market refresh: " + result.status + " · " + fmt(result.tokens_with_pairs, 0) + " indexed pairs"); await refresh(); }
+        catch (error) { toast(error.message, true); }
+        finally { button.disabled = false; }
+      });
+      $("pause").addEventListener("click", async () => {
+        try { await post("/control/pause"); toast("Strict paper evaluation paused."); await refresh(); }
+        catch (error) { toast(error.message, true); }
+      });
+      $("resume").addEventListener("click", async () => {
+        try { await post("/control/resume"); toast("Strict paper evaluation resumed; mandatory gates still apply."); await refresh(); }
+        catch (error) { toast(error.message, true); }
+      });
+      $("panic").addEventListener("click", async () => {
+        const confirmed = window.confirm("Activate the persistent emergency paper-entry kill switch? This pauses new strict paper entries.");
+        if (!confirmed) return;
+        try { await post("/control/kill"); toast("Emergency stop active. Existing paper positions remain persisted."); await refresh(); }
+        catch (error) { toast(error.message, true); }
+      });
+      $("save-strategy").addEventListener("click", async () => {
+        const id = $("paper-strategy").value;
+        try { const result = await post("/configuration/paper-strategy", {strategy_id:id}); $("strategy-message").textContent = "Saved " + result.strategy_id + " as an unvalidated paper-only trial. Mandatory risk and portfolio gates remain active."; toast("Paper strategy saved."); await refresh(); }
+        catch (error) { $("strategy-message").textContent = error.message; $("strategy-message").className = "message error"; }
+      });
+      $("provider-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const body = {enable_public_rpc_fallback:$("public-rpc-fallback").checked};
+        const helius = $("helius-key").value.trim();
+        const telegram = $("telegram-token").value.trim();
+        const chats = $("telegram-chat-ids").value.trim();
+        const users = $("telegram-user-ids").value.trim();
+        if (helius) body.helius_api_key = helius;
+        if (telegram) body.telegram_bot_token = telegram;
+        if (chats) body.telegram_allowed_chat_ids = chats;
+        if (users) body.telegram_allowed_user_ids = users;
+        body.clear_helius_api_key = $("clear-helius").checked;
+        body.clear_telegram_bot_token = $("clear-telegram").checked;
+        body.clear_telegram_allowed_chat_ids = $("clear-chats").checked;
+        body.clear_telegram_allowed_user_ids = $("clear-users").checked;
+        try {
+          const result = await post("/configuration/setup", body);
+          $("helius-key").value = ""; $("telegram-token").value = "";
+          $("telegram-chat-ids").value = ""; $("telegram-user-ids").value = "";
+          $("provider-message").textContent = "Saved locally. Restart the service to load provider changes.";
+          $("provider-message").className = "message success";
+          toast(result.restart_required ? "Settings saved; restart required." : "Settings saved.");
+          await refresh();
+        } catch (error) { $("provider-message").textContent = error.message; $("provider-message").className = "message error"; }
+      });
+      $("telegram-test").addEventListener("click", async () => {
+        const button = $("telegram-test"); button.disabled = true;
+        try { const result = await post("/configuration/telegram/test"); toast(result.delivered ? "Telegram test delivered to the configured recipient." : "Telegram delivery was not confirmed.", !result.delivered); }
+        catch (error) { toast(error.message, true); }
+        finally { button.disabled = false; }
+      });
+      $("telegram-preferences-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const message = $("telegram-preferences-message");
+        try {
+          const result = await post("/configuration/telegram/preferences", {
+            categories: $("telegram-categories").value.trim() || "*",
+            quiet_hours: $("telegram-quiet-hours").value.trim()
+          });
+          message.textContent = "Saved and applied immediately. Time zone: " + result.time_zone + ".";
+          message.className = "message success";
+          toast("Telegram preferences saved.");
+          await refresh();
+        } catch (error) {
+          message.textContent = error.message;
+          message.className = "message error";
+        }
+      });
+      $("wallet-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const address = $("wallet-address").value.trim();
+        try { const result = await post("/wallets", {address}); $("wallet-address").value = ""; $("wallet-message").textContent = result.note || result.monitoring; toast(result.added ? "Public wallet added to read-only monitoring." : "Wallet is already monitored."); await refresh(); }
+        catch (error) { $("wallet-message").textContent = error.message; }
+      });
+      $("developer-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        await analyzeDeveloper($("developer-address").value.trim());
+      });
+      document.querySelectorAll("[data-research-mode]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          researchMode = button.dataset.researchMode;
+          document.querySelectorAll("[data-research-mode]").forEach((other) => other.classList.toggle("active", other === button));
+          if (controlToken) {
+            const errors = [];
+            const [candidates, correlations, shortlist, rankingComparison, strategyComparison, missedOpportunities] = await Promise.all([
+              boundedSafeFetch("/research/candidates?limit=120&mode=" + researchMode, [], errors),
+              boundedSafeFetch("/research/correlations?mode=" + researchMode, {results:[]}, errors),
+              boundedSafeFetch("/research/shortlist?limit=20&mode=" + researchMode, {entries:[],threshold_candidate_count:0}, errors),
+              boundedSafeFetch("/research/ranking-comparison?mode=" + researchMode, {horizons:[]}, errors),
+              boundedSafeFetch("/research/strategy-comparison?mode=" + researchMode, {strategies:{}}, errors),
+              boundedSafeFetch("/research/missed-opportunities?mode=" + researchMode + "&horizon_minutes=60&limit=20", {entries:[],count:0}, errors)
+            ]);
+            currentData.candidates = candidates; currentData.correlations = correlations; currentData.shortlist = shortlist; currentData.rankingComparison = rankingComparison; currentData.strategyComparison = strategyComparison; currentData.missedOpportunities = missedOpportunities;
+            renderResearch(currentData.research || {}, currentData.blockers || {}, correlations, candidates, currentData.perf, shortlist, rankingComparison, strategyComparison, missedOpportunities);
+            const warming = [correlations,rankingComparison,strategyComparison,missedOpportunities].some((item) => item && item.dashboard_cache && item.dashboard_cache.status === "warming");
+            if (warming) window.setTimeout(() => { if (controlToken && !document.hidden) button.click(); }, 5000);
+          }
+        });
+      });
+      $("horizon").addEventListener("change", () => {
+        const selected = researchCandidates.find((candidate) => candidate.id === $("candidate-detail").dataset.id);
+        if (selected) showCandidate(selected.id);
+        if (currentData.research) renderResearch(currentData.research, currentData.blockers, currentData.correlations, researchCandidates, currentData.perf, currentData.shortlist, currentData.rankingComparison, currentData.strategyComparison, currentData.missedOpportunities);
+      });
+      $("correlation-horizon").addEventListener("change", () => {
+        if (controlToken) get("/research/correlations?mode=" + researchMode).then(renderCorrelations).catch((error) => toast(error.message, true));
+      });
+      function bindNav() {
+        const nav = document.querySelectorAll(".nav a");
+        nav.forEach((link) => link.addEventListener("click", () => {
+          nav.forEach((item) => item.classList.toggle("active", item === link));
+          $("sidebar").classList.remove("mobile-open"); $("scrim").classList.remove("show");
+        }));
+      }
+      $("sidebar-toggle").addEventListener("click", () => {
+        $("app-shell").classList.toggle("collapsed");
+      });
+      $("mobile-menu").addEventListener("click", () => { $("sidebar").classList.add("mobile-open"); $("scrim").classList.add("show"); });
+      $("scrim").addEventListener("click", () => { $("sidebar").classList.remove("mobile-open"); $("scrim").classList.remove("show"); });
+      bindNav();
+      function syncActiveNav() {
+        const current = location.hash || "#overview";
+        document.querySelectorAll(".nav a").forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === current);
+        });
+      }
+      window.addEventListener("hashchange", syncActiveNav);
+      syncActiveNav();
+      document.querySelectorAll('a[href^="#"]').forEach((link) => link.addEventListener("click", () => {
+        const target = link.getAttribute("href").slice(1);
+        window.setTimeout(() => { document.querySelectorAll(".nav a").forEach((item) => item.classList.toggle("active", item === link)); }, 80);
+        if (target === "overview") window.scrollTo({top:0,behavior:"smooth"});
+      }));
+      window.addEventListener("error", (event) => { if (event && event.message) setConnection("Dashboard script error: " + event.message.slice(0,160), true); });
+      if (location.protocol === "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+        setConnection("This dashboard is intended for the authenticated local service.", true);
+      }
+      setInterval(() => { if (controlToken && !document.hidden) refresh(); }, 30000);
+    })();
+  </script>
+</body>
+</html>
